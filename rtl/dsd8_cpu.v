@@ -39,6 +39,7 @@ module dsd8_cpu (
     reg [8:0] s3_pc;
     reg [15:0] s3_ir;
     reg s3_valid;
+    reg s3_is_load;
     reg s3_rf_we;
     reg [2:0] s3_rf_addr;
     reg [7:0] s3_rf_data;
@@ -79,6 +80,8 @@ module dsd8_cpu (
     wire [7:0] rf_rd2;
     reg [7:0] a;
     reg [7:0] b;
+    wire [7:0] dmem_rdata;
+    wire [7:0] s3_wb_data = s3_is_load ? dmem_rdata : s3_rf_data;
 
     register_file rf (
         .clk(clk),
@@ -89,16 +92,16 @@ module dsd8_cpu (
         .rd2(rf_rd2),
         .we(s3_valid && s3_rf_we),
         .wa(s3_rf_addr),
-        .wd(s3_rf_data)
+        .wd(s3_wb_data)
     );
 
     always @* begin
         a = rf_rd1;
         b = rf_rd2;
         if (s3_valid && s3_rf_we && s3_rf_addr == s2_rs1)
-            a = s3_rf_data;
+            a = s3_wb_data;
         if (s3_valid && s3_rf_we && s3_rf_addr == s2_ra2)
-            b = s3_rf_data;
+            b = s3_wb_data;
     end
 
     wire [7:0] alu_result;
@@ -131,7 +134,6 @@ module dsd8_cpu (
         .flags_out(flags_out)
     );
 
-    wire [7:0] dmem_rdata;
     data_memory dmem (
         .clk(clk),
         .addr(s3_valid ? s3_mem_addr : 8'h00),
@@ -197,7 +199,7 @@ module dsd8_cpu (
         s2_mem_data = b;
 
         case (cu_wb_sel)
-            2'b01: s2_rf_data = dmem_rdata;
+            2'b01: s2_rf_data = 8'h00;
             2'b10: s2_rf_data = s2_imm8;
             2'b11: s2_rf_data = io_rdata;
             default: s2_rf_data = alu_result;
@@ -206,11 +208,7 @@ module dsd8_cpu (
 
     wire io_request = s2_valid && s2_opcode == 4'hE;
     wire io_stall = io_request && !io_ready;
-    wire load_use_stall =
-        s1_valid && s2_valid && s2_opcode == 4'h2 &&
-        ((imem_data[8:6] == s2_rd) ||
-         (imem_data[5:3] == s2_rd) ||
-         (imem_data[11:9] == s2_rd));
+    wire load_use_stall = 1'b0;
 
     wire pipeline_stall = io_stall || load_use_stall;
     assign imem_addr = pc;
@@ -225,7 +223,7 @@ module dsd8_cpu (
     assign retire_ir = s3_valid ? s3_ir : 16'h0000;
     assign retire_rf_we = s3_valid ? s3_rf_we : 1'b0;
     assign retire_rf_addr = (s3_valid && s3_rf_we) ? s3_rf_addr : 3'b000;
-    assign retire_rf_data = (s3_valid && s3_rf_we) ? s3_rf_data : 8'h00;
+    assign retire_rf_data = (s3_valid && s3_rf_we) ? s3_wb_data : 8'h00;
     assign retire_mem_we = s3_valid ? s3_mem_we : 1'b0;
     assign retire_mem_addr = (s3_valid && s3_mem_we) ? s3_mem_addr : 8'h00;
     assign retire_mem_data = (s3_valid && s3_mem_we) ? s3_mem_data : 8'h00;
@@ -241,6 +239,7 @@ module dsd8_cpu (
             s2_pc <= 9'h000;
             s2_ir <= 16'h0000;
             s3_valid <= 1'b0;
+            s3_is_load <= 1'b0;
             s3_pc <= 9'h000;
             s3_ir <= 16'h0000;
             s3_rf_we <= 1'b0;
@@ -269,6 +268,7 @@ module dsd8_cpu (
                 s3_valid <= s3_valid;
             end else begin
                 s3_valid <= s2_valid;
+                s3_is_load <= s2_valid && s2_opcode == 4'h2;
                 s3_pc <= s2_pc;
                 s3_ir <= s2_ir;
                 s3_rf_we <= s2_valid ? cu_rf_we : 1'b0;
