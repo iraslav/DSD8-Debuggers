@@ -1,18 +1,10 @@
 // instr_decoder.v -- splits the instruction word into fields
-// Owner: member A -- this is YOUR module; you are individually examined
-// on it at the oral defence.
-// Spec: Section 5.5. Purely combinational. Port list is FROZEN.
+// Owner: member A
+// Spec: Section 5.5 / Appendix A. Purely combinational. Port list is FROZEN.
 //
-// Section 5.5's note on deliberate field overlaps applies here: rd and
-// cond are the same bits; imm8 and port are the same bits; rs1 and the
-// top of addr9 overlap. Extract all of them unconditionally from the
-// bit positions given in Appendix A -- the control unit is what
-// chooses which ones are meaningful, based on opcode. This module
-// should never look at opcode to decide what to output.
-//
-// The body below is an unimplemented placeholder (every output tied to
-// zero, so this compiles and lints clean with no inferred latches).
-// Replace each assign with the correct bit slice.
+// Nine plain bit slices, no case statement and no look at opcode. The
+// overlaps are deliberate: rd == cond, imm8 == port, rs1 lies inside
+// addr9. The control unit and dsd8_cpu glue choose which field matters.
 
 module instr_decoder (
     input  wire [15:0] instr,
@@ -36,5 +28,10 @@ module instr_decoder (
     assign cond   = instr[11:9];
     assign port   = instr[7:0];
     assign io_dir = instr[8];
+
+    // bits [2:0] are reserved (always 000 from the assembler) and unused
+    // verilator lint_off UNUSEDSIGNAL
+    wire [2:0] unused_low = instr[2:0];
+    // verilator lint_on UNUSEDSIGNAL
 
 endmodule

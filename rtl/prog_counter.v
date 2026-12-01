@@ -1,19 +1,13 @@
 // prog_counter.v -- the 9-bit PC and its next-address selection
-// Owner: member A -- this is YOUR module; you are individually examined
-// on it at the oral defence (Section 9.4 has sample questions).
-// Spec: Section 5.3. Port list is FROZEN -- do not rename or resize it,
-// or the testbench harness in Section 8.3 will not bind to your design.
+// Owner: member A
+// Spec: Section 5.3. Port list is FROZEN.
 //
-// What is required (Section 2.5, R6-R7):
 //   - reset is synchronous and active-low; on reset, pc = 0x000
 //   - when pc_en is high: pc <= pc_load ? branch_addr : pc + 1
-//   - the increment wraps within the 9-bit address range
-//   - when pc_en is low, pc holds its value (this is how HLT freezes it)
-//
-// The body below is an unimplemented placeholder: it compiles and
-// drives every output on every path (no inferred latches), but it does
-// not do the above yet. Replace the always block -- do not just delete
-// this comment and leave the placeholder in place.
+//   - the increment wraps within the 9-bit address range (0x1FF -> 0x000)
+//   - when pc_en is low, pc holds its value (this is how HLT freezes it
+//     and how the multi-cycle FSM keeps PC on the current instruction
+//     for all of its cycles -- imem_data then acts as the IR)
 
 module prog_counter (
     input  wire       clk,
@@ -27,14 +21,10 @@ module prog_counter (
     always @(posedge clk) begin
         if (!rst_n) begin
             pc <= 9'h000;
-        end else begin
-            if (pc_en) begin
-                if (pc_load)
-                    pc <= branch_addr;
-                else
-                    pc <= pc + 9'h001;
-            end
+        end else if (pc_en) begin
+            pc <= pc_load ? branch_addr : (pc + 9'd1);   // 9-bit add wraps naturally
         end
+        // else: hold
     end
 
 endmodule
