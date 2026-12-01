@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+  <title id="title">DSD-8 16-bit instruction fields</title>
+  <desc id="desc">A 16-bit instruction has opcode, destination or condition, source register, second source register, and reserved bit fields. The decoder also exposes overlapping immediate, branch-address, port, and direction fields; the opcode tells the CPU which interpretation to use.</desc>
+  <defs>
+    <style>
+      .title{font:700 26px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+      .bit{font:700 16px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+      .field{font:700 17px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+      .range{font:14px Arial,sans-serif;fill:#334155;text-anchor:middle}
+      .note{font:16px Arial,sans-serif;fill:#334155}
+      .chip{font:600 15px Arial,sans-serif;fill:#1e293b;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1100" height="510" fill="#f8fafc"/>
+  <text class="title" x="550" y="42">A 16-bit DSD-8 instruction</text>
+  <text x="105" y="92" font-family="Arial,sans-serif" font-size="14" fill="#64748b">bit 15</text>
+  <text x="995" y="92" font-family="Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="end">bit 0</text>
+
+  <rect x="100" y="105" width="225" height="100" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="325" y="105" width="168.75" height="100" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="493.75" y="105" width="168.75" height="100" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+  <rect x="662.5" y="105" width="168.75" height="100" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <rect x="831.25" y="105" width="168.75" height="100" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text class="bit" x="212" y="137">[15:12]</text>
+  <text class="field" x="212" y="168">OPCODE</text>
+  <text class="bit" x="409" y="137">[11:9]</text>
+  <text class="field" x="409" y="168">RD / COND</text>
+  <text class="bit" x="578" y="137">[8:6]</text>
+  <text class="field" x="578" y="168">RS1</text>
+  <text class="bit" x="747" y="137">[5:3]</text>
+  <text class="field" x="747" y="168">RS2</text>
+  <text class="bit" x="915" y="137">[2:0]</text>
+  <text class="field" x="915" y="168">RESERVED</text>
+
+  <text x="100" y="252" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Other decoder outputs (some reuse the same bits):</text>
+  <rect x="100" y="272" width="430" height="54" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="chip" x="315" y="306">imm8 = instr[7:0]</text>
+  <rect x="570" y="272" width="430" height="54" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text class="chip" x="785" y="306">addr9 = instr[8:0]</text>
+  <rect x="100" y="342" width="430" height="54" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+  <text class="chip" x="315" y="376">port = instr[7:0]</text>
+  <rect x="570" y="342" width="430" height="54" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="chip" x="785" y="376">io_dir = instr[8]</text>
+
+  <rect x="100" y="422" width="900" height="54" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="note" x="125" y="455">Important: fields overlap. The opcode tells the CPU how to interpret them.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc">
+  <title id="title">Program counter next-address choices</title>
+  <desc id="desc">At each rising clock edge, reset sends the PC to zero. Otherwise the PC holds if disabled. If enabled, it loads the branch address when pc_load is high, or increments by one.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .node{stroke-width:2}
+      .txt{font:600 18px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+      .sub{font:15px Arial,sans-serif;fill:#334155;text-anchor:middle}
+      .edge{fill:none;stroke:#334155;stroke-width:2.5;marker-end:url(#arrow)}
+      .edgeLabel{font:600 14px Arial,sans-serif;fill:#475569;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1000" height="570" fill="#f8fafc"/>
+  <text x="500" y="42" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#0f172a" text-anchor="middle">How the Program Counter chooses its next value</text>
+  <rect class="node" x="360" y="75" width="280" height="64" rx="14" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="txt" x="500" y="114">Rising clock edge</text>
+
+  <path class="edge" d="M500 139 V173"/>
+  <polygon points="500,174 625,220 500,266 375,220" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text class="txt" x="500" y="215">Reset asserted?</text>
+  <text class="sub" x="500" y="238">(rst_n = 0)</text>
+
+  <path class="edge" d="M375 220 H155 V290"/>
+  <text class="edgeLabel" x="260" y="207">Yes</text>
+  <rect class="node" x="55" y="290" width="200" height="82" rx="14" fill="#dcfce7" stroke="#22c55e"/>
+  <text class="txt" x="155" y="326">PC = 0x000</text>
+  <text class="sub" x="155" y="351">synchronous reset</text>
+
+  <path class="edge" d="M625 220 H845 V290"/>
+  <text class="edgeLabel" x="735" y="207">No</text>
+  <polygon points="845,290 955,332 845,374 735,332" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text class="txt" x="845" y="327">pc_en?</text>
+  <text class="sub" x="845" y="350">advance allowed?</text>
+
+  <path class="edge" d="M735 332 H610 V425"/>
+  <text class="edgeLabel" x="680" y="318">No</text>
+  <rect class="node" x="510" y="425" width="200" height="78" rx="14" fill="#e2e8f0" stroke="#64748b"/>
+  <text class="txt" x="610" y="460">Hold current PC</text>
+  <text class="sub" x="610" y="483">stall or wait</text>
+
+  <path class="edge" d="M845 374 V400"/>
+  <text class="edgeLabel" x="875" y="392">Yes</text>
+  <polygon points="845,400 955,442 845,484 735,442" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text class="txt" x="845" y="437">pc_load?</text>
+  <text class="sub" x="845" y="460">redirect?</text>
+
+  <path class="edge" d="M735 442 H855 V510"/>
+  <text class="edgeLabel" x="790" y="429">Yes</text>
+  <rect class="node" x="760" y="510" width="195" height="48" rx="12" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text class="txt" x="857" y="541">PC = branch_addr</text>
+
+  <path class="edge" d="M955 442 H980 V535 H720"/>
+  <text class="edgeLabel" x="970" y="475">No</text>
+  <rect class="node" x="510" y="510" width="200" height="48" rx="12" fill="#dcfce7" stroke="#22c55e"/>
+  <text class="txt" x="610" y="541">PC = PC + 1</text>
+</svg>

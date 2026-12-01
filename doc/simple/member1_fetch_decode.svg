@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">DSD-8 instruction fetch and decode path</title>
+  <desc id="desc">The program counter addresses instruction memory. A fetched instruction passes through the IF/EX register to the instruction decoder. Decoded fields go to the CPU. Branch control can return a target address to the program counter.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .box{rx:16;stroke-width:2}
+      .heading{font:700 22px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+      .body{font:16px Arial,sans-serif;fill:#334155;text-anchor:middle}
+      .small{font:14px Arial,sans-serif;fill:#475569;text-anchor:middle}
+      .label{font:600 14px Arial,sans-serif;fill:#334155;text-anchor:middle}
+      .arrow{fill:none;stroke:#334155;stroke-width:3;marker-end:url(#arrow)}
+      .feedback{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#blueArrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="580" fill="#f8fafc"/>
+  <text x="600" y="42" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">How the CPU fetches and decodes an instruction</text>
+
+  <rect class="box" x="45" y="190" width="210" height="150" fill="#dbeafe" stroke="#3b82f6"/>
+  <text class="heading" x="150" y="235">Program Counter</text>
+  <text class="body" x="150" y="270">9-bit address</text>
+  <text class="small" x="150" y="300">reset / hold / +1 / target</text>
+
+  <rect class="box" x="330" y="190" width="220" height="150" fill="#dcfce7" stroke="#22c55e"/>
+  <text class="heading" x="440" y="235">Instruction Memory</text>
+  <text class="body" x="440" y="270">512 words x 16 bits</text>
+  <text class="small" x="440" y="300">address in, instruction out</text>
+
+  <rect class="box" x="625" y="190" width="210" height="150" fill="#fef3c7" stroke="#f59e0b"/>
+  <text class="heading" x="730" y="235">IF/EX Register</text>
+  <text class="body" x="730" y="270">holds PC + instruction</text>
+  <text class="small" x="730" y="300">pipeline hand-off</text>
+
+  <rect class="box" x="910" y="190" width="245" height="150" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text class="heading" x="1032" y="235">Instruction Decoder</text>
+  <text class="body" x="1032" y="270">splits the 16-bit word</text>
+  <text class="small" x="1032" y="300">opcode, registers, fields</text>
+
+  <path class="arrow" d="M255 255 H322"/>
+  <text class="label" x="288" y="235">address[8:0]</text>
+  <path class="arrow" d="M550 255 H617"/>
+  <text class="label" x="584" y="235">instruction[15:0]</text>
+  <path class="arrow" d="M835 255 H902"/>
+  <text class="label" x="868" y="235">held instruction</text>
+
+  <rect class="box" x="690" y="405" width="360" height="92" fill="#e2e8f0" stroke="#64748b"/>
+  <text class="heading" x="870" y="444">CPU Control and Datapath</text>
+  <text class="small" x="870" y="473">uses decoded fields to execute the instruction</text>
+  <path class="arrow" d="M1032 340 V396"/>
+  <text class="label" x="1092" y="378">decoded fields</text>
+
+  <path class="feedback" d="M690 450 H610 V515 H150 V348"/>
+  <text x="410" y="506" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="middle">branch target and PC control return to the PC</text>
+
+  <rect x="45" y="80" width="1110" height="60" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="600" y="117" font-family="Arial,sans-serif" font-size="17" fill="#1e3a8a" text-anchor="middle">Member 1 owns the Program Counter, Instruction Memory, and Instruction Decoder. The other boxes show their connections.</text>
+</svg>
