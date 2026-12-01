@@ -1,0 +1,16 @@
+digraph "flags_reg" {
+label="flags_reg";
+rankdir="LR";
+remincross=true;
+n1 [ shape=octagon, label="flags_out", color="black", fontcolor="black"];
+n2 [ shape=octagon, label="flags_in", color="black", fontcolor="black"];
+n3 [ shape=octagon, label="flags_we", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="rst_n", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="clk", color="black", fontcolor="black"];
+c11 [ shape=record, label="{{<p6> CLK|<p7> D|<p8> EN|<p9> SRST}|$959\n$sdffe|{<p10> Q}}",  ];
+c11:p10:e -> n1:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n2:e -> c11:p7:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n3:e -> c11:p8:w [color="black", fontcolor="black", label=""];
+n4:e -> c11:p9:w [color="black", fontcolor="black", label=""];
+n5:e -> c11:p6:w [color="black", fontcolor="black", label=""];
+}
