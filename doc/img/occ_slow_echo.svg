@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="344" viewBox="0 0 1460 344" font-family="Consolas, Menlo, monospace" font-size="11">
+<rect width="1460" height="344" fill="#ffffff"/>
+<text x="10" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933">PIPELINE occupancy: t18_slow_echo -- I/O stalls freeze IF and EX</text>
+<text x="220.0" y="38" text-anchor="middle" fill="#52606d">4</text>
+<line x1="200" y1="42" x2="200" y2="288" stroke="#e4e7eb"/>
+<text x="260.0" y="38" text-anchor="middle" fill="#52606d">5</text>
+<line x1="240" y1="42" x2="240" y2="288" stroke="#e4e7eb"/>
+<text x="300.0" y="38" text-anchor="middle" fill="#52606d">6</text>
+<line x1="280" y1="42" x2="280" y2="288" stroke="#e4e7eb"/>
+<text x="340.0" y="38" text-anchor="middle" fill="#52606d">7</text>
+<line x1="320" y1="42" x2="320" y2="288" stroke="#e4e7eb"/>
+<text x="380.0" y="38" text-anchor="middle" fill="#52606d">8</text>
+<line x1="360" y1="42" x2="360" y2="288" stroke="#e4e7eb"/>
+<text x="420.0" y="38" text-anchor="middle" fill="#52606d">9</text>
+<line x1="400" y1="42" x2="400" y2="288" stroke="#e4e7eb"/>
+<text x="460.0" y="38" text-anchor="middle" fill="#52606d">10</text>
+<line x1="440" y1="42" x2="440" y2="288" stroke="#e4e7eb"/>
+<text x="500.0" y="38" text-anchor="middle" fill="#52606d">11</text>
+<line x1="480" y1="42" x2="480" y2="288" stroke="#e4e7eb"/>
+<text x="540.0" y="38" text-anchor="middle" fill="#52606d">12</text>
+<line x1="520" y1="42" x2="520" y2="288" stroke="#e4e7eb"/>
+<text x="580.0" y="38" text-anchor="middle" fill="#52606d">13</text>
+<line x1="560" y1="42" x2="560" y2="288" stroke="#e4e7eb"/>
+<text x="620.0" y="38" text-anchor="middle" fill="#52606d">14</text>
+<line x1="600" y1="42" x2="600" y2="288" stroke="#e4e7eb"/>
+<text x="660.0" y="38" text-anchor="middle" fill="#52606d">15</text>
+<line x1="640" y1="42" x2="640" y2="288" stroke="#e4e7eb"/>
+<text x="700.0" y="38" text-anchor="middle" fill="#52606d">16</text>
+<line x1="680" y1="42" x2="680" y2="288" stroke="#e4e7eb"/>
+<text x="740.0" y="38" text-anchor="middle" fill="#52606d">17</text>
+<line x1="720" y1="42" x2="720" y2="288" stroke="#e4e7eb"/>
+<text x="780.0" y="38" text-anchor="middle" fill="#52606d">18</text>
+<line x1="760" y1="42" x2="760" y2="288" stroke="#e4e7eb"/>
+<text x="820.0" y="38" text-anchor="middle" fill="#52606d">19</text>
+<line x1="800" y1="42" x2="800" y2="288" stroke="#e4e7eb"/>
+<text x="860.0" y="38" text-anchor="middle" fill="#52606d">20</text>
+<line x1="840" y1="42" x2="840" y2="288" stroke="#e4e7eb"/>
+<text x="900.0" y="38" text-anchor="middle" fill="#52606d">21</text>
+<line x1="880" y1="42" x2="880" y2="288" stroke="#e4e7eb"/>
+<text x="940.0" y="38" text-anchor="middle" fill="#52606d">22</text>
+<line x1="920" y1="42" x2="920" y2="288" stroke="#e4e7eb"/>
+<text x="980.0" y="38" text-anchor="middle" fill="#52606d">23</text>
+<line x1="960" y1="42" x2="960" y2="288" stroke="#e4e7eb"/>
+<text x="1020.0" y="38" text-anchor="middle" fill="#52606d">24</text>
+<line x1="1000" y1="42" x2="1000" y2="288" stroke="#e4e7eb"/>
+<text x="1060.0" y="38" text-anchor="middle" fill="#52606d">25</text>
+<line x1="1040" y1="42" x2="1040" y2="288" stroke="#e4e7eb"/>
+<text x="1100.0" y="38" text-anchor="middle" fill="#52606d">26</text>
+<line x1="1080" y1="42" x2="1080" y2="288" stroke="#e4e7eb"/>
+<text x="1140.0" y="38" text-anchor="middle" fill="#52606d">27</text>
+<line x1="1120" y1="42" x2="1120" y2="288" stroke="#e4e7eb"/>
+<text x="1180.0" y="38" text-anchor="middle" fill="#52606d">28</text>
+<line x1="1160" y1="42" x2="1160" y2="288" stroke="#e4e7eb"/>
+<text x="1220.0" y="38" text-anchor="middle" fill="#52606d">29</text>
+<line x1="1200" y1="42" x2="1200" y2="288" stroke="#e4e7eb"/>
+<text x="1260.0" y="38" text-anchor="middle" fill="#52606d">30</text>
+<line x1="1240" y1="42" x2="1240" y2="288" stroke="#e4e7eb"/>
+<text x="1300.0" y="38" text-anchor="middle" fill="#52606d">31</text>
+<line x1="1280" y1="42" x2="1280" y2="288" stroke="#e4e7eb"/>
+<text x="1340.0" y="38" text-anchor="middle" fill="#52606d">32</text>
+<line x1="1320" y1="42" x2="1320" y2="288" stroke="#e4e7eb"/>
+<text x="1380.0" y="38" text-anchor="middle" fill="#52606d">33</text>
+<line x1="1360" y1="42" x2="1360" y2="288" stroke="#e4e7eb"/>
+<text x="1420.0" y="38" text-anchor="middle" fill="#52606d">34</text>
+<line x1="1400" y1="42" x2="1400" y2="288" stroke="#e4e7eb"/>
+<text x="8" y="61" fill="#52606d">000</text>
+<text x="42" y="61" fill="#1f2933">LDI R1,5A</text>
+<rect x="202" y="48" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="220.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="242" y="48" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="260.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="282" y="48" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="300.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="83" fill="#52606d">001</text>
+<text x="42" y="83" fill="#1f2933">OUT 40,R1</text>
+<rect x="242" y="70" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="260.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="282" y="70" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="300.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="322" y="70" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="340.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="362" y="70" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="380.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="402" y="70" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="420.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="442" y="70" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="460.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="105" fill="#52606d">002</text>
+<text x="42" y="105" fill="#1f2933">IN R2,40</text>
+<rect x="282" y="92" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="300.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="322" y="92" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="340.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="362" y="92" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="380.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="402" y="92" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="420.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="442" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="460.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="482" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="500.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="522" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="540.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="562" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="580.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="602" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="620.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="642" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="660.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="682" y="92" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="700.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="722" y="92" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="740.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="762" y="92" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="780.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="127" fill="#52606d">003</text>
+<text x="42" y="127" fill="#1f2933">CMP R2,R1</text>
+<rect x="442" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="460.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="482" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="500.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="522" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="540.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="562" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="580.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="602" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="620.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="642" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="660.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="682" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="700.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="722" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="740.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="762" y="114" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="780.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="802" y="114" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="820.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="149" fill="#52606d">004</text>
+<text x="42" y="149" fill="#1f2933">BNE 016</text>
+<rect x="762" y="136" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="780.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="802" y="136" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="820.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="842" y="136" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="860.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="171" fill="#52606d">005</text>
+<text x="42" y="171" fill="#1f2933">LDI R1,A5</text>
+<rect x="802" y="158" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="820.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="842" y="158" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="860.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="882" y="158" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="900.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="193" fill="#52606d">006</text>
+<text x="42" y="193" fill="#1f2933">OUT 40,R1</text>
+<rect x="842" y="180" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="860.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="882" y="180" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="900.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="922" y="180" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="940.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="962" y="180" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="980.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="1002" y="180" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="1020.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="215" fill="#52606d">007</text>
+<text x="42" y="215" fill="#1f2933">IN R3,40</text>
+<rect x="882" y="202" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="900.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="922" y="202" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="940.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="962" y="202" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="980.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="1002" y="202" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1020.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1042" y="202" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1060.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1082" y="202" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1100.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1122" y="202" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1140.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1162" y="202" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1180.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1202" y="202" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="1220.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="1242" y="202" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="1260.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="237" fill="#52606d">008</text>
+<text x="42" y="237" fill="#1f2933">IN R4,40</text>
+<rect x="1002" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1020.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1042" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1060.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1082" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1100.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1122" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1140.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1162" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1180.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1202" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1220.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="1242" y="224" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1260.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1282" y="224" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1300.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1322" y="224" width="36" height="18" rx="4" fill="#d64545"/>
+<text x="1340.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">stall</text>
+<rect x="1362" y="224" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="1380.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="1402" y="224" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="1420.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="259" fill="#52606d">009</text>
+<text x="42" y="259" fill="#1f2933">LDI R5,01</text>
+<rect x="1242" y="246" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1260.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1282" y="246" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1300.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1322" y="246" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1340.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">hold</text>
+<rect x="1362" y="246" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1380.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="1402" y="246" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="1420.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<text x="8" y="281" fill="#52606d">00A</text>
+<text x="42" y="281" fill="#1f2933">LDI R6,00</text>
+<rect x="1402" y="268" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="1420.0" y="281" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="10" y="299" width="30" height="16" rx="3" fill="#5b8def"/>
+<text x="25" y="311" text-anchor="middle" fill="#fff" font-weight="700">IF</text>
+<text x="46" y="311" fill="#52606d">fetch</text>
+<rect x="97.0" y="299" width="30" height="16" rx="3" fill="#22b8cf"/>
+<text x="112.0" y="311" text-anchor="middle" fill="#fff" font-weight="700">EX</text>
+<text x="133.0" y="311" fill="#52606d">execute</text>
+<rect x="197.2" y="299" width="30" height="16" rx="3" fill="#22b8cf"/>
+<text x="212.2" y="311" text-anchor="middle" fill="#fff" font-weight="700">EX«</text>
+<text x="233.2" y="311" fill="#52606d">operand/flags bypassed from WB</text>
+<rect x="449.2" y="299" width="30" height="16" rx="3" fill="#d64545"/>
+<text x="464.2" y="311" text-anchor="middle" fill="#fff" font-weight="700">stall</text>
+<text x="485.2" y="311" fill="#52606d">I/O stall</text>
+<rect x="562.6" y="299" width="30" height="16" rx="3" fill="#3fbf6f"/>
+<text x="577.6" y="311" text-anchor="middle" fill="#fff" font-weight="700">WB</text>
+<text x="598.6" y="311" fill="#52606d">write-back + retire</text>
+<rect x="742.0" y="299" width="30" height="16" rx="3" fill="#fff" stroke="#8a96a3" stroke-dasharray="3 2"/>
+<text x="757.0" y="311" text-anchor="middle" fill="#8a96a3" font-weight="700">✗</text>
+<text x="778.0" y="311" fill="#52606d">flushed (wrong path)</text>
+<text x="10" y="332" fill="#52606d" font-size="10">cycle numbers count from simulation start (reset is released during cycle 4)</text>
+</svg>

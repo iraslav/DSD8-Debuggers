@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Consolas, Menlo, monospace" font-size="11">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="10" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933">PIPELINE occupancy: t19_raw_dependences -- every RAW bypassed (EX«), no stall</text>
+<text x="220.0" y="38" text-anchor="middle" fill="#52606d">4</text>
+<line x1="200" y1="42" x2="200" y2="464" stroke="#e4e7eb"/>
+<text x="260.0" y="38" text-anchor="middle" fill="#52606d">5</text>
+<line x1="240" y1="42" x2="240" y2="464" stroke="#e4e7eb"/>
+<text x="300.0" y="38" text-anchor="middle" fill="#52606d">6</text>
+<line x1="280" y1="42" x2="280" y2="464" stroke="#e4e7eb"/>
+<text x="340.0" y="38" text-anchor="middle" fill="#52606d">7</text>
+<line x1="320" y1="42" x2="320" y2="464" stroke="#e4e7eb"/>
+<text x="380.0" y="38" text-anchor="middle" fill="#52606d">8</text>
+<line x1="360" y1="42" x2="360" y2="464" stroke="#e4e7eb"/>
+<text x="420.0" y="38" text-anchor="middle" fill="#52606d">9</text>
+<line x1="400" y1="42" x2="400" y2="464" stroke="#e4e7eb"/>
+<text x="460.0" y="38" text-anchor="middle" fill="#52606d">10</text>
+<line x1="440" y1="42" x2="440" y2="464" stroke="#e4e7eb"/>
+<text x="500.0" y="38" text-anchor="middle" fill="#52606d">11</text>
+<line x1="480" y1="42" x2="480" y2="464" stroke="#e4e7eb"/>
+<text x="540.0" y="38" text-anchor="middle" fill="#52606d">12</text>
+<line x1="520" y1="42" x2="520" y2="464" stroke="#e4e7eb"/>
+<text x="580.0" y="38" text-anchor="middle" fill="#52606d">13</text>
+<line x1="560" y1="42" x2="560" y2="464" stroke="#e4e7eb"/>
+<text x="620.0" y="38" text-anchor="middle" fill="#52606d">14</text>
+<line x1="600" y1="42" x2="600" y2="464" stroke="#e4e7eb"/>
+<text x="660.0" y="38" text-anchor="middle" fill="#52606d">15</text>
+<line x1="640" y1="42" x2="640" y2="464" stroke="#e4e7eb"/>
+<text x="700.0" y="38" text-anchor="middle" fill="#52606d">16</text>
+<line x1="680" y1="42" x2="680" y2="464" stroke="#e4e7eb"/>
+<text x="740.0" y="38" text-anchor="middle" fill="#52606d">17</text>
+<line x1="720" y1="42" x2="720" y2="464" stroke="#e4e7eb"/>
+<text x="780.0" y="38" text-anchor="middle" fill="#52606d">18</text>
+<line x1="760" y1="42" x2="760" y2="464" stroke="#e4e7eb"/>
+<text x="820.0" y="38" text-anchor="middle" fill="#52606d">19</text>
+<line x1="800" y1="42" x2="800" y2="464" stroke="#e4e7eb"/>
+<text x="860.0" y="38" text-anchor="middle" fill="#52606d">20</text>
+<line x1="840" y1="42" x2="840" y2="464" stroke="#e4e7eb"/>
+<text x="900.0" y="38" text-anchor="middle" fill="#52606d">21</text>
+<line x1="880" y1="42" x2="880" y2="464" stroke="#e4e7eb"/>
+<text x="940.0" y="38" text-anchor="middle" fill="#52606d">22</text>
+<line x1="920" y1="42" x2="920" y2="464" stroke="#e4e7eb"/>
+<text x="8" y="61" fill="#52606d">000</text>
+<text x="42" y="61" fill="#1f2933">LDI R1,11</text>
+<rect x="202" y="48" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="220.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="242" y="48" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="260.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="282" y="48" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="300.0" y="61" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="83" fill="#52606d">001</text>
+<text x="42" y="83" fill="#1f2933">ADD R2,R1,R1</text>
+<rect x="242" y="70" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="260.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="282" y="70" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="300.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="322" y="70" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="340.0" y="83" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="105" fill="#52606d">002</text>
+<text x="42" y="105" fill="#1f2933">ADD R3,R2,R1</text>
+<rect x="282" y="92" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="300.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="322" y="92" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="340.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="362" y="92" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="380.0" y="105" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="127" fill="#52606d">003</text>
+<text x="42" y="127" fill="#1f2933">SUB R3,R3,R2</text>
+<rect x="322" y="114" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="340.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="362" y="114" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="380.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="402" y="114" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="420.0" y="127" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="149" fill="#52606d">004</text>
+<text x="42" y="149" fill="#1f2933">LDI R4,20</text>
+<rect x="362" y="136" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="380.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="402" y="136" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="420.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="442" y="136" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="460.0" y="149" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="171" fill="#52606d">005</text>
+<text x="42" y="171" fill="#1f2933">ST [R4],R3</text>
+<rect x="402" y="158" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="420.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="442" y="158" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="460.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="482" y="158" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="500.0" y="171" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="193" fill="#52606d">006</text>
+<text x="42" y="193" fill="#1f2933">LD R5,[R4]</text>
+<rect x="442" y="180" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="460.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="482" y="180" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="500.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="522" y="180" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="540.0" y="193" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="215" fill="#52606d">007</text>
+<text x="42" y="215" fill="#1f2933">ADD R6,R5,R5</text>
+<rect x="482" y="202" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="500.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="522" y="202" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="540.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="562" y="202" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="580.0" y="215" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="237" fill="#52606d">008</text>
+<text x="42" y="237" fill="#1f2933">ST [R6],R6</text>
+<rect x="522" y="224" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="540.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="562" y="224" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="580.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="602" y="224" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="620.0" y="237" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="259" fill="#52606d">009</text>
+<text x="42" y="259" fill="#1f2933">LD R7,[R6]</text>
+<rect x="562" y="246" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="580.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="602" y="246" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="620.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="642" y="246" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="660.0" y="259" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="281" fill="#52606d">00A</text>
+<text x="42" y="281" fill="#1f2933">CMP R7,R6</text>
+<rect x="602" y="268" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="620.0" y="281" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="642" y="268" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="660.0" y="281" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="682" y="268" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="700.0" y="281" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="303" fill="#52606d">00B</text>
+<text x="42" y="303" fill="#1f2933">BEQ 00D</text>
+<rect x="642" y="290" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="660.0" y="303" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="682" y="290" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="700.0" y="303" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="722" y="290" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="740.0" y="303" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="325" fill="#52606d">00C</text>
+<text x="42" y="325" fill="#8a96a3" text-decoration="line-through">LDI R0,EE</text>
+<rect x="682" y="312" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="700.0" y="325" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="722" y="312" width="36" height="18" rx="4" fill="#ffffff" stroke="#8a96a3" stroke-dasharray="3 2"/>
+<text x="740.0" y="325" text-anchor="middle" fill="#8a96a3" font-weight="700">✗</text>
+<text x="8" y="347" fill="#52606d">00D</text>
+<text x="42" y="347" fill="#1f2933">ADD R0,R7,R1</text>
+<rect x="722" y="334" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="740.0" y="347" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="762" y="334" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="780.0" y="347" text-anchor="middle" fill="#ffffff" font-weight="700">EX</text>
+<rect x="802" y="334" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="820.0" y="347" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="369" fill="#52606d">00E</text>
+<text x="42" y="369" fill="#1f2933">SHL R0,R0</text>
+<rect x="762" y="356" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="780.0" y="369" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="802" y="356" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="820.0" y="369" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="842" y="356" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="860.0" y="369" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="391" fill="#52606d">00F</text>
+<text x="42" y="391" fill="#1f2933">SHR R0,R0</text>
+<rect x="802" y="378" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="820.0" y="391" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="842" y="378" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="860.0" y="391" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="882" y="378" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="900.0" y="391" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="413" fill="#52606d">010</text>
+<text x="42" y="413" fill="#1f2933">SHL R0,R0</text>
+<rect x="842" y="400" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="860.0" y="413" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="882" y="400" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="900.0" y="413" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<rect x="922" y="400" width="36" height="18" rx="4" fill="#3fbf6f"/>
+<text x="940.0" y="413" text-anchor="middle" fill="#ffffff" font-weight="700">WB</text>
+<text x="8" y="435" fill="#52606d">011</text>
+<text x="42" y="435" fill="#1f2933">IN R1,00</text>
+<rect x="882" y="422" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="900.0" y="435" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="922" y="422" width="36" height="18" rx="4" fill="#22b8cf"/>
+<text x="940.0" y="435" text-anchor="middle" fill="#ffffff" font-weight="700">EX«</text>
+<text x="8" y="457" fill="#52606d">012</text>
+<text x="42" y="457" fill="#1f2933">ADD R1,R1,R0</text>
+<rect x="922" y="444" width="36" height="18" rx="4" fill="#5b8def"/>
+<text x="940.0" y="457" text-anchor="middle" fill="#ffffff" font-weight="700">IF</text>
+<rect x="10" y="475" width="30" height="16" rx="3" fill="#5b8def"/>
+<text x="25" y="487" text-anchor="middle" fill="#fff" font-weight="700">IF</text>
+<text x="46" y="487" fill="#52606d">fetch</text>
+<rect x="97.0" y="475" width="30" height="16" rx="3" fill="#22b8cf"/>
+<text x="112.0" y="487" text-anchor="middle" fill="#fff" font-weight="700">EX</text>
+<text x="133.0" y="487" fill="#52606d">execute</text>
+<rect x="197.2" y="475" width="30" height="16" rx="3" fill="#22b8cf"/>
+<text x="212.2" y="487" text-anchor="middle" fill="#fff" font-weight="700">EX«</text>
+<text x="233.2" y="487" fill="#52606d">operand/flags bypassed from WB</text>
+<rect x="449.2" y="475" width="30" height="16" rx="3" fill="#d64545"/>
+<text x="464.2" y="487" text-anchor="middle" fill="#fff" font-weight="700">stall</text>
+<text x="485.2" y="487" fill="#52606d">I/O stall</text>
+<rect x="562.6" y="475" width="30" height="16" rx="3" fill="#3fbf6f"/>
+<text x="577.6" y="487" text-anchor="middle" fill="#fff" font-weight="700">WB</text>
+<text x="598.6" y="487" fill="#52606d">write-back + retire</text>
+<rect x="742.0" y="475" width="30" height="16" rx="3" fill="#fff" stroke="#8a96a3" stroke-dasharray="3 2"/>
+<text x="757.0" y="487" text-anchor="middle" fill="#8a96a3" font-weight="700">✗</text>
+<text x="778.0" y="487" fill="#52606d">flushed (wrong path)</text>
+<text x="10" y="508" fill="#52606d" font-size="10">cycle numbers count from simulation start (reset is released during cycle 4)</text>
+</svg>
