@@ -1,12 +1,43 @@
-// dsd8_cpu.v -- 3-stage pipelined DSD-8 core
+// dsd8_cpu.v -- 3-stage pipelined DSD-8 core:  IF | EX | WB
+// Owner: shared (whole team integrates this together)
+// Spec: Section 5.2. Port list is FROZEN -- identical to the baseline.
+//
+//            IF                  |              EX                         |      WB
+//   PC --> instr_memory ---[IF/EX: pc_x, ir_x]--> decode, RF read, bypass,  ---[EX/WB]--> RF write,
+//    ^                           |   ALU, DMEM, WB mux, branch, I/O           |   flags write,
+//    +---- branch target --------+---------------------------------------------+   retire_*
+//
+// Pipeline registers (data half; the valid bits live in control_unit):
+//   IF/EX : pc_x, ir_x             loaded when pc_en (held during an I/O stall)
+//   EX/WB : pc_w, ir_w, rd_w, wd_w, flags_w, mem_we_w, mem_addr_w, mem_data_w
+//           loaded every cycle (a bubble is marked invalid by control_unit)
+//
+// Forwarding (WB -> EX). The register file has no write-through (R14), so
+// an instruction in EX that reads the register being written by the
+// instruction in WB takes the value from the EX/WB register instead:
+//   op_a = (rf_we && rd_w == rs1) ? wd_w : rd1     ALU a, DMEM address
+//   op_b = (rf_we && rd_w == ra2) ? wd_w : rd2     ALU b, ST data, OUT data
+//   flags_fwd = flags_we ? flags_w : flags_out     branch condition
+// Distance-2 dependences need nothing: the register was written at the end
+// of the previous cycle. Load-use needs nothing either: DMEM is read in EX,
+// so a load's value is in EX/WB one cycle later, exactly like an ALU result.
+//
+// Stores write data_memory at the end of EX. That is safe: the only
+// instruction younger than an EX instruction is in IF, so nothing that
+// reaches EX is ever squashed.
+//
+// Retire: the WB stage. All retire_* come from the EX/WB register, so every
+// field describes the instruction retiring in that cycle.
 
 module dsd8_cpu (
     input  wire        clk,
     input  wire        rst_n,
 
+    // ---- instruction fetch interface ----
     output wire [8:0]  imem_addr,
     input  wire [15:0] imem_data,
 
+    // ---- I/O bus (Section 7) ----
     output wire [7:0]  io_port,
     output wire [7:0]  io_wdata,
     input  wire [7:0]  io_rdata,
@@ -14,6 +45,7 @@ module dsd8_cpu (
     output wire        io_wr,
     input  wire        io_ready,
 
+    // ---- status and trace ----
     output wire        halted,
     output wire        retire,
     output wire [8:0]  retire_pc,
@@ -27,287 +59,207 @@ module dsd8_cpu (
     output wire [3:0]  retire_flags
 );
 
-    reg [8:0] pc;
-    reg [8:0] s1_pc;
-    reg [15:0] s1_ir;
-    reg s1_valid;
+    // ==================================================================
+    // control (valid bits + every enable)
+    // ==================================================================
+    wire        pc_en, pc_load, cu_rf_we, mem_we, cu_io_rd, cu_io_wr, flags_we;
+    wire [1:0]  wb_sel;
+    wire [3:0]  opcode;
+    wire [2:0]  cond;
+    wire [3:0]  flags_fwd;
 
-    reg [8:0] s2_pc;
-    reg [15:0] s2_ir;
-    reg s2_valid;
-
-    reg [8:0] s3_pc;
-    reg [15:0] s3_ir;
-    reg s3_valid;
-    reg s3_is_load;
-    reg s3_rf_we;
-    reg [2:0] s3_rf_addr;
-    reg [7:0] s3_rf_data;
-    reg s3_mem_we;
-    reg [7:0] s3_mem_addr;
-    reg [7:0] s3_mem_data;
-    reg s3_flags_we;
-    reg [3:0] s3_flags;
-
-    reg halted_r;
-    wire [3:0] s2_opcode;
-    wire [2:0] s2_rd;
-    wire [2:0] s2_rs1;
-    wire [2:0] s2_rs2;
-    wire [7:0] s2_imm8;
-    wire [8:0] s2_addr9;
-    wire [2:0] s2_cond;
-    wire [7:0] s2_port;
-    wire s2_io_dir;
-
-    instr_decoder s2_decoder (
-        .instr(s2_ir),
-        .opcode(s2_opcode),
-        .rd(s2_rd),
-        .rs1(s2_rs1),
-        .rs2(s2_rs2),
-        .imm8(s2_imm8),
-        .addr9(s2_addr9),
-        .cond(s2_cond),
-        .port(s2_port),
-        .io_dir(s2_io_dir)
+    control_unit u_cu (
+        .clk      (clk),
+        .rst_n    (rst_n),
+        .opcode   (opcode),
+        .cond     (cond),
+        .flags    (flags_fwd),
+        .io_ready (io_ready),
+        .pc_en    (pc_en),
+        .pc_load  (pc_load),
+        .rf_we    (cu_rf_we),
+        .mem_we   (mem_we),
+        .io_rd    (cu_io_rd),
+        .io_wr    (cu_io_wr),
+        .flags_we (flags_we),
+        .wb_sel   (wb_sel),
+        .halted   (halted),
+        .retire   (retire)
     );
 
-    wire [2:0] s2_ra2 =
-        (s2_opcode == 4'h3 || s2_opcode == 4'hE) ? s2_rd : s2_rs2;
+    // ==================================================================
+    // IF stage
+    // ==================================================================
+    wire [8:0] pc;
+    wire [8:0] addr9;
+    reg  [8:0] pc_x;
+    wire [8:0] branch_target = (opcode == 4'hF) ? pc_x : addr9;   // HLT: park the PC on itself
 
-    wire [7:0] rf_rd1;
-    wire [7:0] rf_rd2;
-    reg [7:0] a;
-    reg [7:0] b;
-    wire [7:0] dmem_rdata;
-    wire [7:0] s3_wb_data = s3_is_load ? dmem_rdata : s3_rf_data;
-
-    register_file rf (
-        .clk(clk),
-        .rst_n(rst_n),
-        .ra1(s2_rs1),
-        .ra2(s2_ra2),
-        .rd1(rf_rd1),
-        .rd2(rf_rd2),
-        .we(s3_valid && s3_rf_we),
-        .wa(s3_rf_addr),
-        .wd(s3_wb_data)
+    prog_counter u_pc (
+        .clk         (clk),
+        .rst_n       (rst_n),
+        .pc_en       (pc_en),
+        .pc_load     (pc_load),
+        .branch_addr (branch_target),
+        .pc          (pc)
     );
-
-    always @* begin
-        a = rf_rd1;
-        b = rf_rd2;
-        if (s3_valid && s3_rf_we && s3_rf_addr == s2_rs1)
-            a = s3_wb_data;
-        if (s3_valid && s3_rf_we && s3_rf_addr == s2_ra2)
-            b = s3_wb_data;
-    end
-
-    wire [7:0] alu_result;
-    wire alu_z;
-    wire alu_n;
-    wire alu_c;
-    wire alu_v;
-
-    alu alu_inst (
-        .a(a),
-        .b(b),
-        .op(s2_opcode),
-        .result(alu_result),
-        .flag_z(alu_z),
-        .flag_n(alu_n),
-        .flag_c(alu_c),
-        .flag_v(alu_v)
-    );
-
-    wire [3:0] alu_flags = {alu_z, alu_n, alu_c, alu_v};
-    wire [3:0] flags_out;
-    wire [3:0] branch_flags =
-        (s3_valid && s3_flags_we) ? s3_flags : flags_out;
-
-    flags_reg flags_inst (
-        .clk(clk),
-        .rst_n(rst_n),
-        .flags_we(s3_valid && s3_flags_we),
-        .flags_in(s3_flags),
-        .flags_out(flags_out)
-    );
-
-    data_memory dmem (
-        .clk(clk),
-        .addr(s3_valid ? s3_mem_addr : 8'h00),
-        .we(s3_valid && s3_mem_we),
-        .wdata(s3_valid ? s3_mem_data : 8'h00),
-        .rdata(dmem_rdata)
-    );
-
-    reg cu_rf_we;
-    reg cu_mem_we;
-    reg cu_flags_we;
-    reg [1:0] cu_wb_sel;
-    reg branch_taken;
-    reg cu_halted;
-
-    always @* begin
-        cu_rf_we = 1'b0;
-        cu_mem_we = 1'b0;
-        cu_flags_we = 1'b0;
-        cu_wb_sel = 2'b00;
-        branch_taken = 1'b0;
-        cu_halted = 1'b0;
-
-        case (s2_opcode)
-            4'h1: begin cu_rf_we = 1'b1; cu_wb_sel = 2'b10; end
-            4'h2: begin cu_rf_we = 1'b1; cu_wb_sel = 2'b01; end
-            4'h3: cu_mem_we = 1'b1;
-            4'h4, 4'h5, 4'h6, 4'h7, 4'h8,
-            4'h9, 4'hA: begin cu_rf_we = 1'b1; cu_flags_we = 1'b1; cu_wb_sel = 2'b00; end
-            4'hB: cu_flags_we = 1'b1;
-            4'hC: branch_taken = 1'b1;
-            4'hD: begin
-                case (s2_cond)
-                    3'b000: branch_taken = branch_flags[3];
-                    3'b001: branch_taken = !branch_flags[3];
-                    3'b010: branch_taken = branch_flags[1];
-                    3'b011: branch_taken = !branch_flags[1];
-                    3'b100: branch_taken = branch_flags[2];
-                    3'b101: branch_taken = !branch_flags[2];
-                    3'b110: branch_taken = branch_flags[0];
-                    3'b111: branch_taken = !branch_flags[0];
-                endcase
-            end
-            4'hE: begin
-                if (s2_io_dir)
-                    cu_mem_we = 1'b0;
-                else begin
-                    cu_rf_we = 1'b1;
-                    cu_wb_sel = 2'b11;
-                end
-            end
-            4'hF: cu_halted = 1'b1;
-            default: begin end
-        endcase
-    end
-
-    reg [7:0] s2_rf_data;
-    reg [7:0] s2_mem_addr;
-    reg [7:0] s2_mem_data;
-    always @* begin
-        s2_rf_data = alu_result;
-        s2_mem_addr = a;
-        s2_mem_data = b;
-
-        case (cu_wb_sel)
-            2'b01: s2_rf_data = 8'h00;
-            2'b10: s2_rf_data = s2_imm8;
-            2'b11: s2_rf_data = io_rdata;
-            default: s2_rf_data = alu_result;
-        endcase
-    end
-
-    wire io_request = s2_valid && s2_opcode == 4'hE;
-    wire io_stall = io_request && !io_ready;
-    wire load_use_stall = 1'b0;
-
-    wire pipeline_stall = io_stall || load_use_stall;
     assign imem_addr = pc;
-    assign io_port = s2_valid ? s2_imm8 : 8'h00;
-    assign io_wdata = s2_valid ? b : 8'h00;
-    assign io_rd = s2_valid && s2_opcode == 4'hE && !s2_io_dir;
-    assign io_wr = s2_valid && s2_opcode == 4'hE && s2_io_dir;
-    assign halted = halted_r && !s3_valid;
 
-    assign retire = rst_n && s3_valid && !io_stall;
-    assign retire_pc = s3_valid ? s3_pc : 9'h000;
-    assign retire_ir = s3_valid ? s3_ir : 16'h0000;
-    assign retire_rf_we = s3_valid ? s3_rf_we : 1'b0;
-    assign retire_rf_addr = (s3_valid && s3_rf_we) ? s3_rf_addr : 3'b000;
-    assign retire_rf_data = (s3_valid && s3_rf_we) ? s3_wb_data : 8'h00;
-    assign retire_mem_we = s3_valid ? s3_mem_we : 1'b0;
-    assign retire_mem_addr = (s3_valid && s3_mem_we) ? s3_mem_addr : 8'h00;
-    assign retire_mem_data = (s3_valid && s3_mem_we) ? s3_mem_data : 8'h00;
-    assign retire_flags = s3_valid && s3_flags_we ? s3_flags : flags_out;
-
+    // ---- IF/EX pipeline register ----
+    reg [15:0] ir_x;
     always @(posedge clk) begin
         if (!rst_n) begin
-            pc <= 9'h000;
-            s1_valid <= 1'b0;
-            s1_pc <= 9'h000;
-            s1_ir <= 16'h0000;
-            s2_valid <= 1'b0;
-            s2_pc <= 9'h000;
-            s2_ir <= 16'h0000;
-            s3_valid <= 1'b0;
-            s3_is_load <= 1'b0;
-            s3_pc <= 9'h000;
-            s3_ir <= 16'h0000;
-            s3_rf_we <= 1'b0;
-            s3_rf_addr <= 3'b000;
-            s3_rf_data <= 8'h00;
-            s3_mem_we <= 1'b0;
-            s3_mem_addr <= 8'h00;
-            s3_mem_data <= 8'h00;
-            s3_flags_we <= 1'b0;
-            s3_flags <= 4'b0000;
-            halted_r <= 1'b0;
-        end else begin
-            if (halted_r) begin
-                s3_valid <= 1'b0;
-                s3_rf_we <= 1'b0;
-                s3_mem_we <= 1'b0;
-                s3_flags_we <= 1'b0;
-            end else if (io_stall) begin
-                pc <= pc;
-                s1_valid <= s1_valid;
-                s1_pc <= s1_pc;
-                s1_ir <= s1_ir;
-                s2_valid <= s2_valid;
-                s2_pc <= s2_pc;
-                s2_ir <= s2_ir;
-                s3_valid <= s3_valid;
-            end else begin
-                s3_valid <= s2_valid;
-                s3_is_load <= s2_valid && s2_opcode == 4'h2;
-                s3_pc <= s2_pc;
-                s3_ir <= s2_ir;
-                s3_rf_we <= s2_valid ? cu_rf_we : 1'b0;
-                s3_rf_addr <= s2_rd;
-                s3_rf_data <= s2_rf_data;
-                s3_mem_we <= s2_valid ? cu_mem_we : 1'b0;
-                s3_mem_addr <= s2_mem_addr;
-                s3_mem_data <= s2_mem_data;
-                s3_flags_we <= s2_valid ? cu_flags_we : 1'b0;
-                s3_flags <= alu_flags;
-
-                if (load_use_stall) begin
-                    s1_valid <= s1_valid;
-                    s1_pc <= s1_pc;
-                    s1_ir <= s1_ir;
-                    s2_valid <= s2_valid;
-                    s2_pc <= s2_pc;
-                    s2_ir <= s2_ir;
-                end else begin
-                    s1_valid <= 1'b1;
-                    s1_pc <= pc;
-                    s1_ir <= imem_data;
-                    s2_valid <= s1_valid;
-                    s2_pc <= s1_pc;
-                    s2_ir <= s1_ir;
-
-                    if (branch_taken) begin
-                        s1_valid <= 1'b0;
-                        s2_valid <= 1'b0;
-                        pc <= s2_addr9;
-                    end else begin
-                        pc <= pc + 9'h001;
-                    end
-                end
-
-                if (s2_valid && s2_opcode == 4'hF)
-                    halted_r <= 1'b1;
-            end
+            pc_x <= 9'h000;
+            ir_x <= 16'h0000;
+        end else if (pc_en) begin
+            pc_x <= pc;
+            ir_x <= imem_data;
         end
     end
+
+    // ==================================================================
+    // EX stage
+    // ==================================================================
+    wire [2:0] rd, rs1, rs2;
+    wire [7:0] imm8, port;
+    wire       io_dir;
+
+    instr_decoder u_dec (
+        .instr  (ir_x),
+        .opcode (opcode),
+        .rd     (rd),
+        .rs1    (rs1),
+        .rs2    (rs2),
+        .imm8   (imm8),
+        .addr9  (addr9),
+        .cond   (cond),
+        .port   (port),
+        .io_dir (io_dir)
+    );
+
+    wire [2:0] ra2 = ((opcode == 4'h3) || (opcode == 4'hE)) ? rd : rs2;   // ST / OUT data reg
+
+    // EX/WB register (declared here: the bypass reads it)
+    reg [8:0]  pc_w;
+    reg [15:0] ir_w;
+    reg [2:0]  rd_w;
+    reg [7:0]  wd_w;
+    reg [3:0]  flags_w;
+    reg        mem_we_w;
+    reg [7:0]  mem_addr_w, mem_data_w;
+
+    wire       is_out_w = (ir_w[15:12] == 4'hE) && ir_w[8];
+    wire       rf_we    = cu_rf_we & ~is_out_w;         // WB-stage register write
+
+    wire [7:0] rd1, rd2;
+    register_file u_rf (
+        .clk   (clk),
+        .rst_n (rst_n),
+        .ra1   (rs1),
+        .ra2   (ra2),
+        .rd1   (rd1),
+        .rd2   (rd2),
+        .we    (rf_we),
+        .wa    (rd_w),
+        .wd    (wd_w)
+    );
+
+    // ---- WB -> EX bypass ----
+    wire       fwd_a = rf_we && (rd_w == rs1);
+    wire       fwd_b = rf_we && (rd_w == ra2);
+    wire [7:0] op_a  = fwd_a ? wd_w : rd1;
+    wire [7:0] op_b  = fwd_b ? wd_w : rd2;
+
+    wire [3:0] flags_out;
+    assign flags_fwd = flags_we ? flags_w : flags_out;
+
+    // ---- execute ----
+    wire [7:0] alu_result;
+    wire       alu_z, alu_n, alu_c, alu_v;
+    wire [3:0] alu_flags = {alu_z, alu_n, alu_c, alu_v};
+
+    alu u_alu (
+        .a      (op_a),
+        .b      (op_b),
+        .op     (opcode),
+        .result (alu_result),
+        .flag_z (alu_z),
+        .flag_n (alu_n),
+        .flag_c (alu_c),
+        .flag_v (alu_v)
+    );
+
+    wire [7:0] dmem_rdata;
+    data_memory u_dmem (
+        .clk   (clk),
+        .addr  (op_a),          // address = R[rs1] (bypassed)
+        .we    (mem_we),        // store commits at the end of EX
+        .wdata (op_b),          // data    = R[bits 11:9] (bypassed)
+        .rdata (dmem_rdata)
+    );
+
+    reg [7:0] wd_x;              // write-back value, computed in EX
+    always @(*) begin
+        case (wb_sel)
+            2'd0:    wd_x = alu_result;
+            2'd1:    wd_x = dmem_rdata;
+            2'd2:    wd_x = imm8;
+            default: wd_x = io_rdata;
+        endcase
+    end
+
+    // ---- I/O (EX stage; held by the freeze while io_ready = 0) ----
+    assign io_rd    = cu_io_rd & ~io_dir;
+    assign io_wr    = cu_io_wr &  io_dir;
+    assign io_port  = port;
+    assign io_wdata = op_b;
+
+    // ---- EX/WB pipeline register ----
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            pc_w       <= 9'h000;
+            ir_w       <= 16'h0000;
+            rd_w       <= 3'd0;
+            wd_w       <= 8'h00;
+            flags_w    <= 4'h0;
+            mem_we_w   <= 1'b0;
+            mem_addr_w <= 8'h00;
+            mem_data_w <= 8'h00;
+        end else begin
+            pc_w       <= pc_x;
+            ir_w       <= ir_x;
+            rd_w       <= rd;
+            wd_w       <= wd_x;
+            flags_w    <= alu_flags;
+            mem_we_w   <= mem_we;
+            mem_addr_w <= op_a;
+            mem_data_w <= op_b;
+        end
+    end
+
+    // ==================================================================
+    // WB stage: flags commit + retire
+    // ==================================================================
+    flags_reg u_flags (
+        .clk       (clk),
+        .rst_n     (rst_n),
+        .flags_we  (flags_we),
+        .flags_in  (flags_w),
+        .flags_out (flags_out)
+    );
+
+    assign retire_pc       = pc_w;
+    assign retire_ir       = ir_w;
+    assign retire_rf_we    = rf_we;
+    assign retire_rf_addr  = rf_we    ? rd_w       : 3'd0;
+    assign retire_rf_data  = rf_we    ? wd_w       : 8'h00;
+    assign retire_mem_we   = mem_we_w;
+    assign retire_mem_addr = mem_we_w ? mem_addr_w : 8'h00;
+    assign retire_mem_data = mem_we_w ? mem_data_w : 8'h00;
+    assign retire_flags    = flags_we ? flags_w    : flags_out;
+
+    // verilator lint_off UNUSEDSIGNAL
+    wire [7:0] unused_ir_w_low = ir_w[7:0];
+    // verilator lint_on UNUSEDSIGNAL
 
 endmodule
