@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="874" height="308" viewBox="0 0 874 308" font-family="Consolas, Menlo, monospace" font-size="11">
+<rect width="874" height="308" fill="#ffffff"/>
+<text x="10" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933">BASELINE: CMP then BEQ taken and BNE not taken</text>
+<line x1="118" y1="34" x2="118" y2="274" stroke="#e4e7eb"/>
+<text x="141.0" y="288" text-anchor="middle" fill="#52606d">7</text>
+<line x1="164" y1="34" x2="164" y2="274" stroke="#e4e7eb"/>
+<text x="187.0" y="288" text-anchor="middle" fill="#52606d">8</text>
+<rect x="210" y="34" width="46" height="240" fill="#fff4e0"/>
+<line x1="210" y1="34" x2="210" y2="274" stroke="#e4e7eb"/>
+<text x="233.0" y="288" text-anchor="middle" fill="#52606d">9</text>
+<line x1="256" y1="34" x2="256" y2="274" stroke="#e4e7eb"/>
+<text x="279.0" y="288" text-anchor="middle" fill="#52606d">10</text>
+<line x1="302" y1="34" x2="302" y2="274" stroke="#e4e7eb"/>
+<text x="325.0" y="288" text-anchor="middle" fill="#52606d">11</text>
+<rect x="348" y="34" width="46" height="240" fill="#fff4e0"/>
+<line x1="348" y1="34" x2="348" y2="274" stroke="#e4e7eb"/>
+<text x="371.0" y="288" text-anchor="middle" fill="#52606d">12</text>
+<line x1="394" y1="34" x2="394" y2="274" stroke="#e4e7eb"/>
+<text x="417.0" y="288" text-anchor="middle" fill="#52606d">13</text>
+<line x1="440" y1="34" x2="440" y2="274" stroke="#e4e7eb"/>
+<text x="463.0" y="288" text-anchor="middle" fill="#52606d">14</text>
+<rect x="486" y="34" width="46" height="240" fill="#fff4e0"/>
+<line x1="486" y1="34" x2="486" y2="274" stroke="#e4e7eb"/>
+<text x="509.0" y="288" text-anchor="middle" fill="#52606d">15</text>
+<line x1="532" y1="34" x2="532" y2="274" stroke="#e4e7eb"/>
+<text x="555.0" y="288" text-anchor="middle" fill="#52606d">16</text>
+<line x1="578" y1="34" x2="578" y2="274" stroke="#e4e7eb"/>
+<text x="601.0" y="288" text-anchor="middle" fill="#52606d">17</text>
+<rect x="624" y="34" width="46" height="240" fill="#fff4e0"/>
+<line x1="624" y1="34" x2="624" y2="274" stroke="#e4e7eb"/>
+<text x="647.0" y="288" text-anchor="middle" fill="#52606d">18</text>
+<line x1="670" y1="34" x2="670" y2="274" stroke="#e4e7eb"/>
+<text x="693.0" y="288" text-anchor="middle" fill="#52606d">19</text>
+<line x1="716" y1="34" x2="716" y2="274" stroke="#e4e7eb"/>
+<text x="739.0" y="288" text-anchor="middle" fill="#52606d">20</text>
+<line x1="762" y1="34" x2="762" y2="274" stroke="#e4e7eb"/>
+<text x="785.0" y="288" text-anchor="middle" fill="#52606d">21</text>
+<line x1="808" y1="34" x2="808" y2="274" stroke="#e4e7eb"/>
+<text x="831.0" y="288" text-anchor="middle" fill="#52606d">22</text>
+<text x="112" y="288" text-anchor="end" fill="#52606d">cycle</text>
+<text x="118" y="302" fill="#52606d" font-size="10">shaded amber = WRITEBACK (commit) cycle; red = I/O stall; values sampled mid-cycle; every grid line is a rising edge</text>
+<text x="110" y="53.0" text-anchor="end" fill="#1f2933">clk</text>
+<path d="M118 58 V40 H141.0 V58 H164M164 58 V40 H187.0 V58 H210M210 58 V40 H233.0 V58 H256M256 58 V40 H279.0 V58 H302M302 58 V40 H325.0 V58 H348M348 58 V40 H371.0 V58 H394M394 58 V40 H417.0 V58 H440M440 58 V40 H463.0 V58 H486M486 58 V40 H509.0 V58 H532M532 58 V40 H555.0 V58 H578M578 58 V40 H601.0 V58 H624M624 58 V40 H647.0 V58 H670M670 58 V40 H693.0 V58 H716M716 58 V40 H739.0 V58 H762M762 58 V40 H785.0 V58 H808M808 58 V40 H831.0 V58 H854" stroke="#52606d" fill="none" stroke-width="1.3"/>
+<text x="110" y="79.0" text-anchor="end" fill="#1f2933">state</text>
+<path d="M118 75.0 L122 66 H160 L164 75.0 L160 84 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="141.0" y="79.0" text-anchor="middle" fill="#1f2933">FETCH</text>
+<path d="M164 75.0 L168 66 H206 L210 75.0 L206 84 H168 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="79.0" text-anchor="middle" fill="#1f2933">EXEC</text>
+<path d="M210 75.0 L214 66 H252 L256 75.0 L252 84 H214 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="233.0" y="79.0" text-anchor="middle" fill="#b45309">WB</text>
+<path d="M256 75.0 L260 66 H298 L302 75.0 L298 84 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="279.0" y="79.0" text-anchor="middle" fill="#1f2933">FETCH</text>
+<path d="M302 75.0 L306 66 H344 L348 75.0 L344 84 H306 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="79.0" text-anchor="middle" fill="#1f2933">EXEC</text>
+<path d="M348 75.0 L352 66 H390 L394 75.0 L390 84 H352 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="371.0" y="79.0" text-anchor="middle" fill="#b45309">WB</text>
+<path d="M394 75.0 L398 66 H436 L440 75.0 L436 84 H398 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="79.0" text-anchor="middle" fill="#1f2933">FETCH</text>
+<path d="M440 75.0 L444 66 H482 L486 75.0 L482 84 H444 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="463.0" y="79.0" text-anchor="middle" fill="#1f2933">EXEC</text>
+<path d="M486 75.0 L490 66 H528 L532 75.0 L528 84 H490 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="509.0" y="79.0" text-anchor="middle" fill="#b45309">WB</text>
+<path d="M532 75.0 L536 66 H574 L578 75.0 L574 84 H536 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="555.0" y="79.0" text-anchor="middle" fill="#1f2933">FETCH</text>
+<path d="M578 75.0 L582 66 H620 L624 75.0 L620 84 H582 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="601.0" y="79.0" text-anchor="middle" fill="#1f2933">EXEC</text>
+<path d="M624 75.0 L628 66 H666 L670 75.0 L666 84 H628 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="647.0" y="79.0" text-anchor="middle" fill="#b45309">WB</text>
+<path d="M670 75.0 L674 66 H850 L854 75.0 L850 84 H674 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="762.0" y="79.0" text-anchor="middle" fill="#d64545">HALT</text>
+<text x="110" y="105.0" text-anchor="end" fill="#1f2933">pc</text>
+<path d="M118 101.0 L122 92 H252 L256 101.0 L252 110 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="105.0" text-anchor="middle" fill="#1f2933">001</text>
+<path d="M256 101.0 L260 92 H390 L394 101.0 L390 110 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="105.0" text-anchor="middle" fill="#1f2933">002</text>
+<path d="M394 101.0 L398 92 H528 L532 101.0 L528 110 H398 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="463.0" y="105.0" text-anchor="middle" fill="#1f2933">004</text>
+<path d="M532 101.0 L536 92 H850 L854 101.0 L850 110 H536 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="693.0" y="105.0" text-anchor="middle" fill="#1f2933">005</text>
+<text x="110" y="131.0" text-anchor="end" fill="#1f2933">imem_data</text>
+<path d="M118 127.0 L122 118 H252 L256 127.0 L252 136 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="131.0" text-anchor="middle" fill="#1f2933">CMP R1,R1</text>
+<path d="M256 127.0 L260 118 H390 L394 127.0 L390 136 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="131.0" text-anchor="middle" fill="#1f2933">BEQ 004</text>
+<path d="M394 127.0 L398 118 H528 L532 127.0 L528 136 H398 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="463.0" y="131.0" text-anchor="middle" fill="#1f2933">BNE 000</text>
+<path d="M532 127.0 L536 118 H850 L854 127.0 L850 136 H536 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="693.0" y="131.0" text-anchor="middle" fill="#1f2933">HLT</text>
+<text x="110" y="157.0" text-anchor="end" fill="#1f2933">flags_we</text>
+<rect x="210" y="144" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 162H164H210V144H256V162H302H348H394H440H486H532H578H624H670H716H762H808H854" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="183.0" text-anchor="end" fill="#1f2933">flags_out</text>
+<path d="M118 179.0 L122 170 H252 L256 179.0 L252 188 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="183.0" text-anchor="middle" fill="#1f2933">0000</text>
+<path d="M256 179.0 L260 170 H850 L854 179.0 L850 188 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="555.0" y="183.0" text-anchor="middle" fill="#1f2933">1010</text>
+<text x="110" y="209.0" text-anchor="end" fill="#1f2933">pc_en</text>
+<rect x="210" y="196" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="348" y="196" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="486" y="196" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 214H164H210V196H256V214H302H348V196H394V214H440H486V196H532V214H578H624H670H716H762H808H854" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="235.0" text-anchor="end" fill="#1f2933">pc_load</text>
+<rect x="348" y="222" width="46" height="18" fill="#f59e0b" opacity="0.15"/>
+<path d="M118 240H164H210H256H302H348V222H394V240H440H486H532H578H624H670H716H762H808H854" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="261.0" text-anchor="end" fill="#1f2933">retire</text>
+<rect x="210" y="248" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="348" y="248" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="486" y="248" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="624" y="248" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 266H164H210V248H256V266H302H348V248H394V266H440H486V248H532V266H578H624V248H670V266H716H762H808H854" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+</svg>

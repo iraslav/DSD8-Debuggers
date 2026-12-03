@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="386" viewBox="0 0 644 386" font-family="Consolas, Menlo, monospace" font-size="11">
+<rect width="644" height="386" fill="#ffffff"/>
+<text x="10" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933">PIPELINE: CMP -&gt; BEQ (flag bypass) taken = 1 flush bubble; BNE not taken = no bubble</text>
+<line x1="118" y1="34" x2="118" y2="352" stroke="#e4e7eb"/>
+<text x="141.0" y="366" text-anchor="middle" fill="#52606d">5</text>
+<line x1="164" y1="34" x2="164" y2="352" stroke="#e4e7eb"/>
+<text x="187.0" y="366" text-anchor="middle" fill="#52606d">6</text>
+<rect x="210" y="34" width="46" height="318" fill="#fff1d6"/>
+<line x1="210" y1="34" x2="210" y2="352" stroke="#e4e7eb"/>
+<text x="233.0" y="366" text-anchor="middle" fill="#52606d">7</text>
+<line x1="256" y1="34" x2="256" y2="352" stroke="#e4e7eb"/>
+<text x="279.0" y="366" text-anchor="middle" fill="#52606d">8</text>
+<line x1="302" y1="34" x2="302" y2="352" stroke="#e4e7eb"/>
+<text x="325.0" y="366" text-anchor="middle" fill="#52606d">9</text>
+<line x1="348" y1="34" x2="348" y2="352" stroke="#e4e7eb"/>
+<text x="371.0" y="366" text-anchor="middle" fill="#52606d">10</text>
+<line x1="394" y1="34" x2="394" y2="352" stroke="#e4e7eb"/>
+<text x="417.0" y="366" text-anchor="middle" fill="#52606d">11</text>
+<line x1="440" y1="34" x2="440" y2="352" stroke="#e4e7eb"/>
+<text x="463.0" y="366" text-anchor="middle" fill="#52606d">12</text>
+<line x1="486" y1="34" x2="486" y2="352" stroke="#e4e7eb"/>
+<text x="509.0" y="366" text-anchor="middle" fill="#52606d">13</text>
+<line x1="532" y1="34" x2="532" y2="352" stroke="#e4e7eb"/>
+<text x="555.0" y="366" text-anchor="middle" fill="#52606d">14</text>
+<line x1="578" y1="34" x2="578" y2="352" stroke="#e4e7eb"/>
+<text x="601.0" y="366" text-anchor="middle" fill="#52606d">15</text>
+<text x="112" y="366" text-anchor="end" fill="#52606d">cycle</text>
+<text x="118" y="380" fill="#52606d" font-size="10">shaded red = I/O stall cycle; amber = taken branch / HLT redirect in EX; values sampled mid-cycle; every grid line is a rising edge</text>
+<text x="110" y="53.0" text-anchor="end" fill="#1f2933">clk</text>
+<path d="M118 58 V40 H141.0 V58 H164M164 58 V40 H187.0 V58 H210M210 58 V40 H233.0 V58 H256M256 58 V40 H279.0 V58 H302M302 58 V40 H325.0 V58 H348M348 58 V40 H371.0 V58 H394M394 58 V40 H417.0 V58 H440M440 58 V40 H463.0 V58 H486M486 58 V40 H509.0 V58 H532M532 58 V40 H555.0 V58 H578M578 58 V40 H601.0 V58 H624" stroke="#52606d" fill="none" stroke-width="1.3"/>
+<text x="110" y="79.0" text-anchor="end" fill="#1f2933">IF: pc</text>
+<path d="M118 75.0 L122 66 H160 L164 75.0 L160 84 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="141.0" y="79.0" text-anchor="middle" fill="#1f2933">001</text>
+<path d="M164 75.0 L168 66 H206 L210 75.0 L206 84 H168 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="79.0" text-anchor="middle" fill="#1f2933">002</text>
+<path d="M210 75.0 L214 66 H252 L256 75.0 L252 84 H214 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="233.0" y="79.0" text-anchor="middle" fill="#1f2933">003</text>
+<path d="M256 75.0 L260 66 H298 L302 75.0 L298 84 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="279.0" y="79.0" text-anchor="middle" fill="#1f2933">004</text>
+<path d="M302 75.0 L306 66 H344 L348 75.0 L344 84 H306 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="79.0" text-anchor="middle" fill="#1f2933">005</text>
+<path d="M348 75.0 L352 66 H390 L394 75.0 L390 84 H352 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="371.0" y="79.0" text-anchor="middle" fill="#1f2933">006</text>
+<path d="M394 75.0 L398 66 H436 L440 75.0 L436 84 H398 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="79.0" text-anchor="middle" fill="#1f2933">007</text>
+<path d="M440 75.0 L444 66 H620 L624 75.0 L620 84 H444 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="532.0" y="79.0" text-anchor="middle" fill="#1f2933">006</text>
+<text x="110" y="105.0" text-anchor="end" fill="#1f2933">IF: instr</text>
+<path d="M118 101.0 L122 92 H160 L164 101.0 L160 110 H122 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="141.0" y="105.0" text-anchor="middle" fill="#1f2933">CMP</text>
+<path d="M164 101.0 L168 92 H206 L210 101.0 L206 110 H168 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="105.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M210 101.0 L214 92 H252 L256 101.0 L252 110 H214 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="233.0" y="105.0" text-anchor="middle" fill="#1f2933">NOP</text>
+<path d="M256 101.0 L260 92 H298 L302 101.0 L298 110 H260 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="279.0" y="105.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M302 101.0 L306 92 H344 L348 101.0 L344 110 H306 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="105.0" text-anchor="middle" fill="#1f2933">LDI</text>
+<path d="M348 101.0 L352 92 H390 L394 101.0 L390 110 H352 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="371.0" y="105.0" text-anchor="middle" fill="#1f2933">HLT</text>
+<path d="M394 101.0 L398 92 H436 L440 101.0 L436 110 H398 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="105.0" text-anchor="middle" fill="#1f2933">NOP</text>
+<path d="M440 101.0 L444 92 H620 L624 101.0 L620 110 H444 Z" fill="#e7efff" stroke="#1f2933" stroke-width="1"/>
+<text x="532.0" y="105.0" text-anchor="middle" fill="#1f2933">HLT</text>
+<text x="110" y="131.0" text-anchor="end" fill="#1f2933">EX: instr</text>
+<path d="M118 127.0 L122 118 H160 L164 127.0 L160 136 H122 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="141.0" y="131.0" text-anchor="middle" fill="#1f2933">LDI</text>
+<path d="M164 127.0 L168 118 H206 L210 127.0 L206 136 H168 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="131.0" text-anchor="middle" fill="#1f2933">CMP</text>
+<path d="M210 127.0 L214 118 H252 L256 127.0 L252 136 H214 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="233.0" y="131.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M256 127.0 L260 118 H298 L302 127.0 L298 136 H260 Z" fill="#ffffff" stroke="#c4cdd6" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="279.0" y="131.0" text-anchor="middle" fill="#52606d">bubb…</text>
+<path d="M302 127.0 L306 118 H344 L348 127.0 L344 136 H306 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="325.0" y="131.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M348 127.0 L352 118 H390 L394 127.0 L390 136 H352 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="371.0" y="131.0" text-anchor="middle" fill="#1f2933">LDI</text>
+<path d="M394 127.0 L398 118 H436 L440 127.0 L436 136 H398 Z" fill="#dff6fa" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="131.0" text-anchor="middle" fill="#1f2933">HLT</text>
+<path d="M440 127.0 L444 118 H620 L624 127.0 L620 136 H444 Z" fill="#ffffff" stroke="#c4cdd6" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="532.0" y="131.0" text-anchor="middle" fill="#52606d">bubble</text>
+<text x="110" y="157.0" text-anchor="end" fill="#1f2933">WB: instr</text>
+<path d="M118 153.0 L122 144 H160 L164 153.0 L160 162 H122 Z" fill="#ffffff" stroke="#c4cdd6" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="141.0" y="157.0" text-anchor="middle" fill="#52606d">bubb…</text>
+<path d="M164 153.0 L168 144 H206 L210 153.0 L206 162 H168 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="157.0" text-anchor="middle" fill="#1f2933">LDI</text>
+<path d="M210 153.0 L214 144 H252 L256 153.0 L252 162 H214 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="233.0" y="157.0" text-anchor="middle" fill="#1f2933">CMP</text>
+<path d="M256 153.0 L260 144 H298 L302 153.0 L298 162 H260 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="279.0" y="157.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M302 153.0 L306 144 H344 L348 153.0 L344 162 H306 Z" fill="#ffffff" stroke="#c4cdd6" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="325.0" y="157.0" text-anchor="middle" fill="#52606d">bubb…</text>
+<path d="M348 153.0 L352 144 H390 L394 153.0 L390 162 H352 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="371.0" y="157.0" text-anchor="middle" fill="#1f2933">Bcc</text>
+<path d="M394 153.0 L398 144 H436 L440 153.0 L436 162 H398 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="157.0" text-anchor="middle" fill="#1f2933">LDI</text>
+<path d="M440 153.0 L444 144 H482 L486 153.0 L482 162 H444 Z" fill="#e3f7ea" stroke="#1f2933" stroke-width="1"/>
+<text x="463.0" y="157.0" text-anchor="middle" fill="#1f2933">HLT</text>
+<path d="M486 153.0 L490 144 H620 L624 153.0 L620 162 H490 Z" fill="#ffffff" stroke="#c4cdd6" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="555.0" y="157.0" text-anchor="middle" fill="#52606d">bubble</text>
+<text x="110" y="183.0" text-anchor="end" fill="#1f2933">flags_we (WB)</text>
+<rect x="210" y="170" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 188H164H210V170H256V188H302H348H394H440H486H532H578H624" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="209.0" text-anchor="end" fill="#1f2933">flags_fwd</text>
+<path d="M118 205.0 L122 196 H206 L210 205.0 L206 214 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="164.0" y="209.0" text-anchor="middle" fill="#1f2933">0000</text>
+<path d="M210 205.0 L214 196 H620 L624 205.0 L620 214 H214 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="417.0" y="209.0" text-anchor="middle" fill="#1f2933">1010</text>
+<text x="110" y="235.0" text-anchor="end" fill="#1f2933">flags_out</text>
+<path d="M118 231.0 L122 222 H252 L256 231.0 L252 240 H122 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="187.0" y="235.0" text-anchor="middle" fill="#1f2933">0000</text>
+<path d="M256 231.0 L260 222 H620 L624 231.0 L620 240 H260 Z" fill="#f5f7fa" stroke="#1f2933" stroke-width="1"/>
+<text x="440.0" y="235.0" text-anchor="middle" fill="#1f2933">1010</text>
+<text x="110" y="261.0" text-anchor="end" fill="#1f2933">take</text>
+<rect x="210" y="248" width="46" height="18" fill="#f59e0b" opacity="0.15"/>
+<path d="M118 266H164H210V248H256V266H302H348H394H440H486H532H578H624" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="287.0" text-anchor="end" fill="#1f2933">pc_load</text>
+<rect x="210" y="274" width="46" height="18" fill="#f59e0b" opacity="0.15"/>
+<rect x="394" y="274" width="46" height="18" fill="#f59e0b" opacity="0.15"/>
+<path d="M118 292H164H210V274H256V292H302H348H394V274H440V292H486H532H578H624" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="313.0" text-anchor="end" fill="#1f2933">v_x</text>
+<rect x="118" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="164" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="210" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="302" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="348" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="394" y="300" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 300H164H210H256V318H302V300H348H394H440V318H486H532H578H624" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+<text x="110" y="339.0" text-anchor="end" fill="#1f2933">retire</text>
+<rect x="164" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="210" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="256" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="348" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="394" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<rect x="440" y="326" width="46" height="18" fill="#0b6bcb" opacity="0.15"/>
+<path d="M118 344H164V326H210H256H302V344H348V326H394H440H486V344H532H578H624" stroke="#0b6bcb" fill="none" stroke-width="1.6"/>
+</svg>

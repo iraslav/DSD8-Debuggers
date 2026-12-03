@@ -1,72 +1,295 @@
-# DSD-8 Processor -- starter repository
+# DSD-8 Processor
 
-Base code for the DSD-8 Processor project (Digital System Design). This
-repository is the CI/certification and verification infrastructure the
-project needs -- it is **not** a working processor. Every module under
-`rtl/` is an unimplemented placeholder with the frozen port list from
-Section 5 and a `TODO`; writing the actual RTL is the assignment.
+### A measured comparison of a multi-cycle CPU and a 3-stage pipelined CPU
 
-## What's here
+This repository implements the same 8-bit DSD-8 processor in two ways: a
+simple **baseline** that completes one instruction at a time, and a
+**3-stage pipeline** that overlaps instructions. Both execute the same
+programs and produce identical architectural retire traces. This page is
+the project report and results summary; the commands at the end are
+optional ways to reproduce the measurements.
 
+## Project at a glance
+
+| | Baseline | 3-stage pipeline |
+|---|---:|---:|
+| RTL directory | [`rtl_baseline/`](rtl_baseline/) | [`rtl/`](rtl/) |
+| Organization | FETCH → EXECUTE → WRITEBACK | IF → EX → WB, overlapped |
+| Instructions in flight | 1 | Up to 3 |
+| CPI, 13 measured benchmarks | 3.168 | **1.340** |
+| Cycles for 3,084 instructions | 9,769 | **4,132** |
+| Execution time, all benchmarks | 108.15 µs | **48.59 µs** |
+| ECP5-25F Fmax, median of 5 seeds | **90.3 MHz** | 85.0 MHz |
+| ECP5 LUT4 / flip-flops | 647 / 81 | 803 / 166 |
+| Golden-trace conformance | 34 / 34 | 34 / 34 |
+
+**Result:** the pipeline uses **2.36× fewer cycles** and completes the
+benchmark set **2.23× faster** in measured time. It uses 24% more LUT4s
+and has a 5.9% lower maximum clock frequency. Both cores preserve the
+same instruction behavior.
+
+## Architecture
+
+![Side-by-side DSD-8 baseline and pipeline architecture](doc/img/dsd8_architecture.png)
+
+### Baseline datapath architecture
+
+The baseline reuses the datapath sequentially. The PC stays on the current
+instruction during FETCH, EXECUTE, and WRITEBACK; the WRITEBACK edge commits
+the result and advances the PC. Instruction memory and the I/O bus are
+external to the CPU core.
+
+![Baseline datapath architecture PNG](doc/img/dsd8_baseline_datapath.png)
+
+```mermaid
+flowchart LR
+    PC["prog_counter<br/>9-bit PC"] -->|imem_addr| IMEM["instr_memory<br/>512 × 16<br/>external"]
+    IMEM -->|imem_data / current instruction| DEC["instr_decoder"]
+    DEC -->|register selects| RF["register_file<br/>8 × 8"]
+    RF -->|operands| ALU["alu"]
+    ALU -->|result| WBM{{"write-back mux"}}
+    DEC -->|imm8| WBM
+    RF -->|address / store data| DMEM["data_memory<br/>256 × 8"]
+    DMEM -->|load data| WBM
+    IO["io_bus<br/>external"] -->|io_rdata| WBM
+    WBM -->|write data| RF
+    ALU -->|Z, N, C, V| FLAGS["flags_reg"]
+    FLAGS --> CU["control_unit<br/>FETCH / EXECUTE / WRITEBACK FSM"]
+    DEC -->|opcode / condition| CU
+    DEC -->|branch address| PC
+    CU -->|PC, register, memory, I/O enables| PC
+    RF -->|I/O write data| IO
+    DEC -->|port / direction| IO
+    IO -->|io_ready| CU
 ```
-rtl/        module skeletons -- frozen ports, no behaviour yet (yours to write)
-tb/         tb_dsd8.v (the supplied conformance harness, do not edit)
-            + tb_alu_example.v (a worked example of a self-checking testbench)
-sim/        instructor-supplied reference peripheral models (UART, timer, SLOW_ECHO)
-tools/      dsd8asm.py (assembler) and dsd8sim.py (golden reference simulator)
-tests/conformance/   two verified sample programs (see its README) --
-            drop the real T01-T40 suite in here when it's distributed
-scripts/    run_conformance.py, run_unit_tests.py, lint.sh, install_hooks.sh
-doc/        design report / verification report / bug log templates
-.github/    CI workflows, CODEOWNERS, PR and issue templates
+
+### Pipeline datapath architecture
+
+The pipeline puts IF/EX and EX/WB registers between stages. In EX, register
+and flag bypass paths forward results from the previous instruction. The
+controller handles branch redirects, I/O stalls, bubbles, and HLT.
+
+![Pipeline datapath architecture PNG](doc/img/dsd8_pipeline_datapath.png)
+
+```mermaid
+flowchart LR
+    subgraph IF["IF: fetch"]
+        PC["prog_counter"] -->|imem_addr| IMEM["instr_memory<br/>external"]
+    end
+    IMEM -->|imem_data| IFEX[["IF/EX register<br/>pc_x, ir_x"]]
+
+    subgraph EX["EX: decode and execute"]
+        DEC["instr_decoder"] --> RF1["register_file<br/>read ports"]
+        RF1 --> MA{{"bypass A"}}
+        RF1 --> MB{{"bypass B"}}
+        MA -->|operand A| ALU["alu"]
+        MB -->|operand B| ALU
+        MA -->|address| DMEM["data_memory<br/>store commits in EX"]
+        MB -->|store data| DMEM
+        ALU --> WBM{{"write-back mux"}}
+        DMEM --> WBM
+        DEC -->|imm8| WBM
+        IO["io_bus<br/>external"] -->|io_rdata| WBM
+        MB -->|io_wdata| IO
+        BR["branch condition test"]
+    end
+    IFEX --> DEC
+    WBM -->|write data| EXWB[["EX/WB register<br/>pc_w, ir_w, result, flags"]]
+    ALU -->|Z, N, C, V| EXWB
+
+    subgraph WB["WB: write back and retire"]
+        RF2["register_file<br/>write port"]
+        FLAGS["flags_reg"]
+        RET["retire_* trace"]
+    end
+    EXWB --> RF2
+    EXWB --> FLAGS
+    EXWB --> RET
+    EXWB -. "register bypass" .-> MA
+    EXWB -. "register bypass" .-> MB
+    EXWB -. "flag bypass" .-> BR
+    BR -. "taken branch / HLT redirect" .-> PC
+    IO -->|io_ready| CU["pipeline control<br/>valid bits, stall, flush"]
+    CU --> BR
+    CU -. "PC enable / redirect" .-> PC
+    CU -. "stall / flush" .-> IFEX
+    CU -. "valid / commit controls" .-> EXWB
 ```
 
-## Quick start
+### Shared processor model
 
+Both cores implement the same DSD-8 ISA and interfaces:
+
+- 16-bit instructions and an 8-bit data path
+- 8 general-purpose 8-bit registers
+- 9-bit program counter and up to 512 instruction words
+- 256-byte data memory
+- Z, N, C, V condition flags; conditional branches; memory and I/O instructions
+- A common retire interface used to compare completed instructions and their effects
+
+The main datapath components are the PC, instruction memory, decoder,
+register file, ALU, data memory, flags register, I/O bus, and control unit.
+The [CPU integration module](rtl/dsd8_cpu.v) connects them in the pipeline;
+the baseline counterpart is [here](rtl_baseline/dsd8_cpu.v).
+
+### Baseline: multi-cycle, one instruction at a time
+
+The baseline control unit is a three-state FSM:
+
+1. **FETCH** — the PC selects an instruction from instruction memory.
+2. **EXECUTE** — the instruction is decoded; operands are read and the ALU,
+   memory, or branch logic produces the required result.
+3. **WRITEBACK** — the result and other effects are committed, the instruction
+   retires, and the PC advances.
+
+The next instruction starts after the current one completes. A normal
+instruction takes 3 cycles; IN/OUT can take additional cycles while the
+peripheral is not ready. HLT retires and leaves the core halted. The FSM is
+implemented in [`rtl_baseline/control_unit.v`](rtl_baseline/control_unit.v).
+
+### Pipeline: overlap the work
+
+The pipeline divides work into **IF** (fetch), **EX** (decode and execute),
+and **WB** (register/flags writeback and retire). Pipeline registers separate
+the stages. While one instruction executes, a younger one can be fetched and
+an older one can be written back.
+
+After its initial fill, the pipeline can retire up to one instruction per
+cycle. WB→EX forwarding handles register and flag dependencies without
+dependency stalls. A taken branch squashes the wrong-path fetch; a slow I/O
+operation holds the earlier stages until the peripheral is ready. The
+controller also stops fetching and squashes younger work when HLT is reached.
+
+| Hazard or event | Pipeline handling |
+|---|---|
+| Register dependency (RAW) | WB→EX register forwarding; 0 stall cycles |
+| Flag dependency before a branch | WB→EX flag forwarding; 0 stall cycles |
+| Taken JMP / conditional branch | Redirect PC and flush one wrong-path instruction |
+| I/O peripheral not ready | Hold IF and EX; let older work in WB complete |
+| HLT | Stop fetching, discard younger work, halt after the HLT retires |
+
+## Interactive GUI
+
+These screenshots show the simulator running the same multiply program on
+both cores. The pipeline view also shows the branch flush, forwarding, and
+stage occupancy; the baseline view shows its three-state control FSM.
+
+| Baseline GUI | 3-stage pipeline GUI |
+|---|---|
+| ![Baseline simulator GUI](doc/img/gui_baseline.png) | ![Pipeline simulator GUI](doc/img/gui_pipeline_branch.png) |
+
+The pipeline GUI can also display an I/O wait, where IF and EX are held while
+the peripheral is not ready:
+
+![Pipeline GUI during an I/O stall](doc/img/gui_pipeline_stall.png)
+
+### Instruction timing
+
+The diagrams below show the baseline's sequential execution and the
+pipeline's fill and steady-state behavior.
+
+| Baseline: one instruction at a time | Pipeline: stages overlap |
+|---|---|
+| ![Baseline instruction timing](doc/img/td_reset_alu.svg) | ![Pipeline fill and retire timing](doc/img/tdp_fill_stream.svg) |
+
+## Measured performance
+
+The comparison uses **13 benchmarks and 3,084 retired instructions**,
+including multiply, popcount, memory fill, bubble sort, Fibonacci, nested
+loops, RAW dependencies, SLOW_ECHO I/O, and constrained-random programs.
+Both cores use the same programs, peripheral models, correctness check, and
+cycle-counting harness. A performance run counts only when its trace matches
+the golden model.
+
+![Cycle comparison for a representative multiply benchmark](doc/img/cmp_multiply.svg)
+
+### Where the cycles go
+
+| Component | Baseline | Pipeline |
+|---|---:|---:|
+| Useful instruction work | 9,252 cycles (3 per instruction) | 3,084 cycles (1 per instruction) |
+| Pipeline fill | — | 26 cycles |
+| Taken-branch flushes | — | 513 cycles |
+| Register/flag dependency stalls | Not applicable | **0** (handled by forwarding) |
+| I/O wait cycles | 517 | 509 |
+| **Total** | **9,769** | **4,132** |
+
+![Pipeline occupancy and forwarding for a multiply loop](doc/img/occ_multiply.svg)
+
+The pipeline's remaining cycle overhead comes primarily from taken-branch
+flushes and peripheral waits. It improves throughput rather than clock
+frequency: the bypass muxes add logic to an execute path already dominated
+by the data-memory read.
+
+### Synthesis and timing
+
+Synthesis targets the Lattice ECP5-25F. Fmax is the median of five
+place-and-route seeds; the processor core is synthesized, not the external
+instruction memory or I/O bus.
+
+| Metric | Baseline | Pipeline | Difference |
+|---|---:|---:|---:|
+| LUT4 | 647 | 803 | +24% |
+| Flip-flops | 81 | 166 | +105% |
+| Fmax | 90.3 MHz | 85.0 MHz | −5.9% |
+| Measured total runtime | 108.15 µs | 48.59 µs | **2.23× faster** |
+
+## Verification
+
+Correctness is checked at several levels rather than inferred from
+performance alone:
+
+| Check | Baseline | Pipeline |
+|---|---:|---:|
+| Lint | Clean | Clean |
+| Unit and system testbenches | 10 / 10 pass | 10 / 10 pass |
+| Conformance against golden traces | 34 / 34 pass | 34 / 34 pass |
+| System-level reference-model runs | 45 programs, 10,304 instructions, 0 mismatches | 45 programs, 10,304 instructions, 0 mismatches |
+| Mutation testing | 17 / 17 injected bugs detected | 24 / 24 injected bugs detected |
+
+The system testbench checks all retire fields and architectural state against
+an independent ISA model. Pipeline-specific checks also cover forwarding,
+branch flushes, I/O stalls, HLT behavior, and exact retire timing.
+
+## Explore the repository
+
+| Path | Purpose |
+|---|---|
+| [`rtl/`](rtl/) | Main 3-stage pipelined processor RTL |
+| [`rtl_baseline/`](rtl_baseline/) | Multi-cycle baseline RTL |
+| [`tb/`](tb/) | Unit, conformance, and system testbenches |
+| [`tests/conformance/`](tests/conformance/) | Assembly programs used for conformance and benchmarking |
+| [`sim/`](sim/) | Peripheral models and simulation harnesses |
+| [`tools/`](tools/) | DSD-8 assembler, reference simulator, and interactive GUI |
+| [`scripts/`](scripts/) | Lint, test, comparison, synthesis, and diagram-generation scripts |
+| [`doc/img/`](doc/img/) | Architecture, timing, occupancy, and GUI images |
+| [`doc/`](doc/) | Detailed design and verification reports |
+
+## Optional: run or reproduce the results
+
+The report above can be read without installing tools or running the
+processor. To execute the checks or regenerate measurements, use Python 3
+and the OSS CAD Suite tools: Icarus Verilog, Verilator, Yosys, GTKWave, and
+nextpnr-ecp5 (the latter two extras are for synthesis/Fmax).
+
+```powershell
+python scripts/run_all.py
+python scripts/compare_cores.py --no-synth
+python tools/gui/server.py
 ```
-git clone <your-team's-repo-url>
-cd <repo>
-./scripts/install_hooks.sh      # certify locally before every push
-make lint                       # verilator --lint-only (needs verilator)
-make test                       # every tb/tb_*.v unit testbench (needs iverilog)
-make conformance                # tests/conformance/*.asm end to end
-```
 
-`make conformance` should work out of the box against the placeholder
-RTL -- it will report both sample programs as **FAIL**, because
-`dsd8_cpu`'s `retire` output is tied low in the placeholder (nothing is
-emitted). That failure, cleanly reported with a diff, is the point:
-the certification pipeline is what you are handed on day one, not
-something you build at the end.
+The interactive simulator is available at `http://127.0.0.1:8080/` for the
+pipeline and `http://127.0.0.1:8080/baseline` for the baseline. For full
+Windows setup, waveforms, GUI controls, and troubleshooting, see
+[`HOW_TO_RUN.md`](HOW_TO_RUN.md).
 
-## The four things this template gives you that the spec describes but
-## does not hand you the source of
+## Detailed reports
 
-1. **`tools/dsd8asm.py` / `tools/dsd8sim.py`** -- a real assembler and
-   golden reference simulator implementing the full ISA (Sections 2-3),
-   verified against the two fully-specified worked examples in
-   Appendix B. This is what `dsd8sim.py` means everywhere the spec
-   refers to "the reference simulator."
-2. **`tb/tb_dsd8.v`** -- the harness described in Section 8.3, wired to
-   `dsd8_cpu` + `instr_memory` + `io_bus` and emitting the exact
-   ten-field trace format from Section 8.2.
-3. **`sim/peripherals.v`** -- the reference UART/timer/SLOW_ECHO models
-   Section 7.2 says are supplied, so a peripheral bug is never mistaken
-   for a CPU bug (with two documented simplifications -- see the file).
-4. **`scripts/run_conformance.py`** -- diffs your trace against the
-   golden one and reports the first differing line, which is the whole
-   verification methodology in Section 8.1 as one command.
+This README consolidates the key architecture, benchmark, and verification
+results for the repository landing page. The full supporting reports remain
+available for implementation details and additional measurements:
 
-See `README` files in `tb/` and `tests/conformance/` for more detail,
-and the project doc "DSD-8 Processor -- GitHub Classroom & CI
-Certification Plan" for the instructor-facing setup (GitHub Classroom,
-branch protection, milestone tags, mark allocation).
-
-## Workflow, in one paragraph
-
-Branch per module or feature, PR into `main`, CI lints and unit-tests
-on every push (conformance reports but doesn't gate), your module's
-owner approves via CODEOWNERS, merge. At each milestone deadline, tag
-the commit (`git tag m3 && git push --tags`) -- grading always reads
-the tagged commit, and pushing a milestone tag makes conformance
-authoritative for that ref. Full detail in `CONTRIBUTING.md`.
+- [Baseline design and verification report](doc/baseline_report.md)
+- [Pipeline design and verification report](doc/pipeline_design_report.md)
+- [Baseline versus pipeline measured comparison](doc/baseline_vs_pipeline.md)
+- [How to run tests, view waveforms, and use the GUI](HOW_TO_RUN.md)
