@@ -9,6 +9,25 @@ programs and produce identical architectural retire traces. This page is
 the project report and results summary; the commands at the end are
 optional ways to reproduce the measurements.
 
+## Team
+
+**Team DSD8-Debuggers** built a 3-stage pipelined version of the baseline processor. Each member owned one part of the design and its testbenches.
+
+### Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850)
+**Program Counter and Instruction Decode**
+Built the 9-bit program counter (reset, increment, branch-load, hold), the instruction memory fetch, and the decoder that splits each 16-bit instruction into opcode, register, immediate, address, condition and I/O fields.
+Files: `prog_counter.v`, `instr_memory.v`, `instr_decoder.v`
+
+### Member 2: [@Naveedrajput804](https://github.com/Naveedrajput804)
+**ALU, Registers, and Flags**
+Built the ALU (arithmetic, logic, shift, compare), the register file, and the flags register that generates and stores Z, N, C and V.
+Files: `alu.v`, `register_file.v`, `flags_reg.v`
+
+### Member 3: [@AliHyder-rgb](https://github.com/AliHyder-rgb)
+**Control, Data Memory, and I/O**
+Built the control unit (branches, stalls, halt), the data memory (load and store), and the I/O bus with the `io_ready` handshake.
+Files: `control_unit.v`, `data_memory.v`, `io_bus.v`
+
 ## Project at a glance
 
 | | Baseline | 3-stage pipeline |
