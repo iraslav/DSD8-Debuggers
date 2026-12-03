@@ -18,12 +18,12 @@ optional ways to reproduce the measurements.
 Built the 9-bit program counter (reset, increment, branch-load, hold), the instruction memory fetch, and the decoder that splits each 16-bit instruction into opcode, register, immediate, address, condition and I/O fields.
 Files: `prog_counter.v`, `instr_memory.v`, `instr_decoder.v`
 
-<img src="doc/img/Member2.jpeg" width="180" alt="Member 2"> **Member 2: [@Muskan-hue850](https://github.com/Muskan-hue850)**: Program Counter and Instruction Decode
+<img src="doc/img/Member2.jpeg" width="40" alt="Member 2"> **Member 2: [@Naveedrajput804](https://github.com/Naveedrajput804)**: ALU, Registers, and Flags
 **ALU, Registers, and Flags**
 Built the ALU (arithmetic, logic, shift, compare), the register file, and the flags register that generates and stores Z, N, C and V.
 Files: `alu.v`, `register_file.v`, `flags_reg.v`
 
- <img src="doc/img/Member3.png" width="40" align="middle"> **Member 3: [@Muskan-hue850](https://github.com/Muskan-hue850)**: Program Counter and Instruction Decode
+ <img src="doc/img/Member3.png" width="40" align="middle"> **Member 3: [@AliHyder-rgb](https://github.com/AliHyder-rgb)**: Control, Data Memory, and I/O
 **Control, Data Memory, and I/O**
 Built the control unit (branches, stalls, halt), the data memory (load and store), and the I/O bus with the `io_ready` handshake.
 Files: `control_unit.v`, `data_memory.v`, `io_bus.v`
