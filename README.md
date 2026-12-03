@@ -13,17 +13,17 @@ optional ways to reproduce the measurements.
 
 **Team DSD8-Debuggers** built a 3-stage pipelined version of the baseline processor. Each member owned one part of the design and its testbenches.
 
-### Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850)
+### Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850) <img src="doc/images/Member1.jpg" width="40" align="middle"> **Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850)**: Program Counter and Instruction Decode
 **Program Counter and Instruction Decode**
 Built the 9-bit program counter (reset, increment, branch-load, hold), the instruction memory fetch, and the decoder that splits each 16-bit instruction into opcode, register, immediate, address, condition and I/O fields.
 Files: `prog_counter.v`, `instr_memory.v`, `instr_decoder.v`
 
-### Member 2: [@Naveedrajput804](https://github.com/Naveedrajput804)
+### Member 2: [@Naveedrajput804](https://github.com/Naveedrajput804) <img src="doc/images/Member2.jpeg" width="40" align="middle"> **Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850)**: Program Counter and Instruction Decode
 **ALU, Registers, and Flags**
 Built the ALU (arithmetic, logic, shift, compare), the register file, and the flags register that generates and stores Z, N, C and V.
 Files: `alu.v`, `register_file.v`, `flags_reg.v`
 
-### Member 3: [@AliHyder-rgb](https://github.com/AliHyder-rgb)
+### Member 3: [@AliHyder-rgb](https://github.com/AliHyder-rgb) <img src="doc/images/Member3.png" width="40" align="middle"> **Member 1: [@Muskan-hue850](https://github.com/Muskan-hue850)**: Program Counter and Instruction Decode
 **Control, Data Memory, and I/O**
 Built the control unit (branches, stalls, halt), the data memory (load and store), and the I/O bus with the `io_ready` handshake.
 Files: `control_unit.v`, `data_memory.v`, `io_bus.v`
