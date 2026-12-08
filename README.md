@@ -333,3 +333,25 @@ available for implementation details and additional measurements:
 - [Pipeline design and verification report](doc/pipeline_design_report.md)
 - [Baseline versus pipeline measured comparison](doc/baseline_vs_pipeline.md)
 - [How to run tests, view waveforms, and use the GUI](HOW_TO_RUN.md)
+
+## References
+
+### Project documents
+1. DSD8-Debuggers, "Baseline Design and Verification Report," [doc/baseline_report.md](doc/baseline_report.md).
+2. DSD8-Debuggers, "3-Stage Pipeline: Implementation and Verification," [doc/pipeline_design_report.md](doc/pipeline_design_report.md).
+3. DSD8-Debuggers, "Baseline versus Pipeline Measured Comparison," [doc/baseline_vs_pipeline.md](doc/baseline_vs_pipeline.md).
+4. DSD8-Debuggers, "How to Run the DSD-8 Project," [HOW_TO_RUN.md](HOW_TO_RUN.md).
+5. DSD8-Debuggers, "DSD-8 Project Work Split," [PROJECT_DIVISION.md](PROJECT_DIVISION.md).
+6. DSD8-Debuggers, "Contribution and Development Workflow," [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Tools and documentation
+
+7. YosysHQ, "OSS CAD Suite," <https://github.com/YosysHQ/oss-cad-suite-build>.
+8. S. Williams and the Icarus Verilog Development Team, "Icarus Verilog Documentation," <https://steveicarus.github.io/iverilog/>.
+9. YosysHQ, "Yosys Documentation," <https://yosyshq.readthedocs.io/projects/yosys/en/latest/>.
+10. Veripool, "Verilator User Guide," <https://verilator.org/guide/latest/>.
+11. GTKWave Project, "GTKWave," <https://gtkwave.sourceforge.net/>.
+12. YosysHQ, "nextpnr: FPGA Place-and-Route Tool," <https://github.com/YosysHQ/nextpnr>.
+13. Microsoft Corporation, "Visual Studio Code Documentation," <https://code.visualstudio.com/docs>.
+14. EDA Playground, <https://www.edaplayground.com/>.
+15. Siemens EDA, "Questa and ModelSim HDL Simulators," <https://eda.sw.siemens.com/en-US/ic/modelsim/>.
