@@ -240,11 +240,11 @@ flushes and peripheral waits. It improves throughput rather than clock
 frequency: the bypass muxes add logic to an execute path already dominated
 by the data-memory read.
 
-### Synthesis and timing
+## Synthesis and timing
 
-Synthesis targets the Lattice ECP5-25F. Fmax is the median of five
-place-and-route seeds; the processor core is synthesized, not the external
-instruction memory or I/O bus.
+We synthesized both cores for the **Lattice ECP5-25F FPGA** to compare their hardware cost and speed. Only the **processor core** is synthesized. The instruction memory and the I/O bus are external to the core, so they are not counted.
+
+**Tool flow:** Yosys for synthesis, then nextpnr-ecp5 for place-and-route and timing. Run it with `make synth` (script: `scripts/synth_report.py`, 5 seeds). The reports are in [doc/synth/](doc/synth/).
 
 | Metric | Baseline | Pipeline | Difference |
 |---|---:|---:|---:|
@@ -252,6 +252,27 @@ instruction memory or I/O bus.
 | Flip-flops | 81 | 166 | +105% |
 | Fmax | 90.3 MHz | 85.0 MHz | −5.9% |
 | Measured total runtime | 108.15 µs | 48.59 µs | **2.23× faster** |
+
+### What each metric means
+| Metric | Meaning | Where it comes from |
+|---|---|---|
+| **LUT4** | Number of 4-input look-up tables, the FPGA's basic logic blocks. It shows how much logic the design uses. | Yosys resource report (`ecp5_stat.txt`) |
+| **Flip-flops** | Number of 1-bit storage elements (registers). | Yosys resource report (`ecp5_stat.txt`) |
+| **Fmax** | Highest clock frequency at which the design still meets timing. It is set by the slowest path (the critical path). | nextpnr-ecp5 timing report. We run **5 place-and-route seeds** and report the **median**. |
+| **Total runtime** | Time to run the benchmark programs = clock cycles ÷ Fmax. | Cycles from simulation, Fmax from the row above |
+| **Difference** | (Pipeline − Baseline) ÷ Baseline. For runtime: Baseline ÷ Pipeline. | Calculated |
+
+**Why five seeds and the median?** Place-and-route is randomized, so Fmax changes slightly from run to run. The median of five seeds is a stable number that one lucky or unlucky run cannot distort.
+
+### Why the pipeline numbers look like this
+- **More flip-flops (+105%):** the pipeline adds the IF/EX and EX/WB pipeline registers that hold each instruction between stages.
+- **More LUTs (+24%):** the forwarding (bypass) multiplexers, the flag forwarding, and the flush/stall control logic.
+- **Slightly lower Fmax (−5.9%):** the EX stage now also contains the bypass multiplexers and the branch redirect, which lengthens the critical path.
+- **Still 2.23× faster overall:** the pipeline needs far fewer clock cycles (about 1 cycle per instruction instead of 3), and this gain is much larger than the small drop in clock frequency.
+
+```
+speedup = (baseline cycles / pipeline cycles) × (pipeline Fmax / baseline Fmax)
+```
 
 ## Verification
 
