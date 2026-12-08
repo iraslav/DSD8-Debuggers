@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="974" height="373" viewBox="0 0 974 373">
+<rect width="974" height="373" fill="#ffffff"/>
+<text x="20" y="32" font-size="19" font-weight="bold" fill="#1f2328" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">BASELINE: one instruction at a time (3 cycles each)</text>
+<text x="20" y="57" font-size="14" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">LDI R1,05 | LDI R2,FB | ADD R3,R1,R2 | BEQ DONE | HLT</text>
+<rect x="222" y="75" width="56" height="228" fill="#ffe9b3"/>
+<rect x="390" y="75" width="56" height="228" fill="#ffe9b3"/>
+<rect x="558" y="75" width="56" height="228" fill="#ffe9b3"/>
+<rect x="726" y="75" width="56" height="228" fill="#ffe9b3"/>
+<rect x="894" y="75" width="56" height="228" fill="#ffe9b3"/>
+<line x1="110" y1="75" x2="110" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="166" y1="75" x2="166" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="222" y1="75" x2="222" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="278" y1="75" x2="278" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="334" y1="75" x2="334" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="390" y1="75" x2="390" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="446" y1="75" x2="446" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="502" y1="75" x2="502" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="558" y1="75" x2="558" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="614" y1="75" x2="614" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="670" y1="75" x2="670" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="726" y1="75" x2="726" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="782" y1="75" x2="782" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="838" y1="75" x2="838" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="894" y1="75" x2="894" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="950" y1="75" x2="950" y2="303" stroke="#d8dee4" stroke-width="1"/>
+<line x1="110" y1="75" x2="950" y2="75" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="113" x2="950" y2="113" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="151" x2="950" y2="151" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="189" x2="950" y2="189" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="227" x2="950" y2="227" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="265" x2="950" y2="265" stroke="#d8dee4" stroke-width="0.6"/>
+<line x1="110" y1="303" x2="950" y2="303" stroke="#d8dee4" stroke-width="0.6"/>
+<text x="100.0" y="98.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">clk</text>
+<text x="100.0" y="136.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">state</text>
+<text x="100.0" y="174.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">pc</text>
+<text x="100.0" y="212.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">instr</text>
+<text x="100.0" y="250.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">flags</text>
+<text x="100.0" y="288.0" font-size="12" text-anchor="end" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">retire</text>
+<path d="M 110 106 L 110 82 L 138.0 82 L 138.0 106 L 166 106 L 166 82 L 194.0 82 L 194.0 106 L 222 106 L 222 82 L 250.0 82 L 250.0 106 L 278 106 L 278 82 L 306.0 82 L 306.0 106 L 334 106 L 334 82 L 362.0 82 L 362.0 106 L 390 106 L 390 82 L 418.0 82 L 418.0 106 L 446 106 L 446 82 L 474.0 82 L 474.0 106 L 502 106 L 502 82 L 530.0 82 L 530.0 106 L 558 106 L 558 82 L 586.0 82 L 586.0 106 L 614 106 L 614 82 L 642.0 82 L 642.0 106 L 670 106 L 670 82 L 698.0 82 L 698.0 106 L 726 106 L 726 82 L 754.0 82 L 754.0 106 L 782 106 L 782 82 L 810.0 82 L 810.0 106 L 838 106 L 838 82 L 866.0 82 L 866.0 106 L 894 106 L 894 82 L 922.0 82 L 922.0 106 L 950 106" fill="none" stroke="#0969da" stroke-width="1.8"/>
+<polygon points="117,118 159,118 164,132.0 159,146 117,146 112,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="138.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">FETCH</text>
+<polygon points="173,118 215,118 220,132.0 215,146 173,146 168,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="194.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">EXEC</text>
+<polygon points="229,118 271,118 276,132.0 271,146 229,146 224,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="250.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">WB</text>
+<polygon points="285,118 327,118 332,132.0 327,146 285,146 280,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="306.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">FETCH</text>
+<polygon points="341,118 383,118 388,132.0 383,146 341,146 336,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="362.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">EXEC</text>
+<polygon points="397,118 439,118 444,132.0 439,146 397,146 392,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="418.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">WB</text>
+<polygon points="453,118 495,118 500,132.0 495,146 453,146 448,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="474.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">FETCH</text>
+<polygon points="509,118 551,118 556,132.0 551,146 509,146 504,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="530.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">EXEC</text>
+<polygon points="565,118 607,118 612,132.0 607,146 565,146 560,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="586.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">WB</text>
+<polygon points="621,118 663,118 668,132.0 663,146 621,146 616,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="642.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">FETCH</text>
+<polygon points="677,118 719,118 724,132.0 719,146 677,146 672,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="698.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">EXEC</text>
+<polygon points="733,118 775,118 780,132.0 775,146 733,146 728,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="754.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">WB</text>
+<polygon points="789,118 831,118 836,132.0 831,146 789,146 784,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="810.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">FETCH</text>
+<polygon points="845,118 887,118 892,132.0 887,146 845,146 840,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="866.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">EXEC</text>
+<polygon points="901,118 943,118 948,132.0 943,146 901,146 896,132.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="922.0" y="136.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">WB</text>
+<polygon points="117,156 271,156 276,170.0 271,184 117,184 112,170.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="194.0" y="174.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">000</text>
+<polygon points="285,156 439,156 444,170.0 439,184 285,184 280,170.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="362.0" y="174.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">001</text>
+<polygon points="453,156 607,156 612,170.0 607,184 453,184 448,170.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="530.0" y="174.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">002</text>
+<polygon points="621,156 775,156 780,170.0 775,184 621,184 616,170.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="698.0" y="174.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">003</text>
+<polygon points="789,156 943,156 948,170.0 943,184 789,184 784,170.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="866.0" y="174.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">005</text>
+<polygon points="117,194 271,194 276,208.0 271,222 117,222 112,208.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="194.0" y="212.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">LDI R1,05</text>
+<polygon points="285,194 439,194 444,208.0 439,222 285,222 280,208.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="362.0" y="212.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">LDI R2,FB</text>
+<polygon points="453,194 607,194 612,208.0 607,222 453,222 448,208.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="530.0" y="212.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">ADD R3,R1,R2</text>
+<polygon points="621,194 775,194 780,208.0 775,222 621,222 616,208.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="698.0" y="212.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">BEQ DONE</text>
+<polygon points="789,194 943,194 948,208.0 943,222 789,222 784,208.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="866.0" y="212.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">HLT</text>
+<polygon points="117,232 607,232 612,246.0 607,260 117,260 112,246.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="362.0" y="250.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">Z0 C0</text>
+<polygon points="621,232 943,232 948,246.0 943,260 621,260 616,246.0" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.3"/>
+<text x="782.0" y="250.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">Z1 C1</text>
+<rect x="222" y="272" width="56" height="24" fill="#cfe4ff"/>
+<rect x="390" y="272" width="56" height="24" fill="#cfe4ff"/>
+<rect x="558" y="272" width="56" height="24" fill="#cfe4ff"/>
+<rect x="726" y="272" width="56" height="24" fill="#cfe4ff"/>
+<rect x="894" y="272" width="56" height="24" fill="#cfe4ff"/>
+<path d="M 110 296 L 166 296 L 222 296 L 222 296 L 222 272 L 278 272 L 278 272 L 278 296 L 334 296 L 390 296 L 390 296 L 390 272 L 446 272 L 446 272 L 446 296 L 502 296 L 558 296 L 558 296 L 558 272 L 614 272 L 614 272 L 614 296 L 670 296 L 726 296 L 726 296 L 726 272 L 782 272 L 782 272 L 782 296 L 838 296 L 894 296 L 894 296 L 894 272 L 950 272" fill="none" stroke="#0969da" stroke-width="1.8"/>
+<text x="100.0" y="321.0" font-size="13" text-anchor="end" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">cycle</text>
+<text x="138.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">1</text>
+<text x="194.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">2</text>
+<text x="250.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">3</text>
+<text x="306.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">4</text>
+<text x="362.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">5</text>
+<text x="418.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">6</text>
+<text x="474.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">7</text>
+<text x="530.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">8</text>
+<text x="586.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">9</text>
+<text x="642.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">10</text>
+<text x="698.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">11</text>
+<text x="754.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">12</text>
+<text x="810.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">13</text>
+<text x="866.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">14</text>
+<text x="922.0" y="321.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#57606a" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace">15</text>
+<rect x="110" y="337" width="16" height="16" fill="#ffe9b3" stroke="#bf8700" stroke-width="1.3"/>
+<text x="133.0" y="350.0" font-size="13" text-anchor="start" font-weight="normal" fill="#57606a" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">WB (result written)</text>
+</svg>
