@@ -209,7 +209,7 @@ pipeline's fill and steady-state behavior.
 
 | Baseline: one instruction at a time | Pipeline: stages overlap |
 |---|---|
-| ![Baseline instruction timing](doc/img/td_reset_alu.svg) | ![Pipeline fill and retire timing](doc/img/tdp_fill_stream.svg) |
+| ![Baseline instruction timing](doc/img/baseline_simple_waveform.svg) | ![Pipeline fill and retire timing](doc/img/pipeline_simple_waveform.svg) |
 
 ## Measured performance
 
