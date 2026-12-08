@@ -220,7 +220,7 @@ Both cores use the same programs, peripheral models, correctness check, and
 cycle-counting harness. A performance run counts only when its trace matches
 the golden model.
 
-![Cycle comparison for a representative multiply benchmark](doc/img/cmp_multiply.svg)
+![Cycle comparison for a representative multiply benchmark](doc/img/retire_rate_chart_add.svg)
 
 ### Where the cycles go
 
@@ -233,7 +233,7 @@ the golden model.
 | I/O wait cycles | 517 | 509 |
 | **Total** | **9,769** | **4,132** |
 
-![Pipeline occupancy and forwarding for a multiply loop](doc/img/occ_multiply.svg)
+![Pipeline occupancy and forwarding for a multiply loop](doc/img/pipeline_occupancy_add.svg)
 
 The pipeline's remaining cycle overhead comes primarily from taken-branch
 flushes and peripheral waits. It improves throughput rather than clock
