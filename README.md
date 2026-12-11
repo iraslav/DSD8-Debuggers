@@ -28,6 +28,42 @@ Files: `alu.v`, `register_file.v`, `flags_reg.v`
 Built the control unit (branches, stalls, halt), the data memory (load and store), and the I/O bus with the `io_ready` handshake.
 Files: `control_unit.v`, `data_memory.v`, `io_bus.v`
 
+## Project Implementation Gantt Chart
+
+![Project Implementation Gantt Chart](doc/img/gantt_chart.png)
+
+The following Gantt chart illustrates the estimated project development schedule, including requirements and verification planning, module RTL implementation, baseline integration, conformance testing, pipeline development, hazard verification, performance comparison, and documentation.
+
+The week numbers represent estimated project periods and should be adjusted according to the team's actual development log.
+
+### Tools and documentation
+
+7. YosysHQ, "OSS CAD Suite," <https://github.com/YosysHQ/oss-cad-suite-build>.
+8. S. Williams and the Icarus Verilog Development Team, "Icarus Verilog Documentation," <https://steveicarus.github.io/iverilog/>.
+9. YosysHQ, "Yosys Documentation," <https://yosyshq.readthedocs.io/projects/yosys/en/latest/>.
+10. Veripool, "Verilator User Guide," <https://verilator.org/guide/latest/>.
+11. GTKWave Project, "GTKWave," <https://gtkwave.sourceforge.net/>.
+12. YosysHQ, "nextpnr: FPGA Place-and-Route Tool," <https://github.com/YosysHQ/nextpnr>.
+13. Microsoft Corporation, "Visual Studio Code Documentation," <https://code.visualstudio.com/docs>.
+14. EDA Playground, <https://www.edaplayground.com/>.
+15. Siemens EDA, "Questa and ModelSim HDL Simulators," <https://eda.sw.siemens.com/en-US/ic/modelsim/>.
+
+### Shared processor model
+
+Both cores implement the same DSD-8 ISA and interfaces:
+
+- 16-bit instructions and an 8-bit data path
+- 8 general-purpose 8-bit registers
+- 9-bit program counter and up to 512 instruction words
+- 256-byte data memory
+- Z, N, C, V condition flags; conditional branches; memory and I/O instructions
+- A common retire interface used to compare completed instructions and their effects
+
+The main datapath components are the PC, instruction memory, decoder,
+register file, ALU, data memory, flags register, I/O bus, and control unit.
+The [CPU integration module](rtl/dsd8_cpu.v) connects them in the pipeline;
+the baseline counterpart is [here](rtl_baseline/dsd8_cpu.v).
+
 ## Project at a glance
 
 | | Baseline | 3-stage pipeline |
@@ -134,22 +170,6 @@ flowchart LR
     CU -. "stall / flush" .-> IFEX
     CU -. "valid / commit controls" .-> EXWB
 ```
-
-### Shared processor model
-
-Both cores implement the same DSD-8 ISA and interfaces:
-
-- 16-bit instructions and an 8-bit data path
-- 8 general-purpose 8-bit registers
-- 9-bit program counter and up to 512 instruction words
-- 256-byte data memory
-- Z, N, C, V condition flags; conditional branches; memory and I/O instructions
-- A common retire interface used to compare completed instructions and their effects
-
-The main datapath components are the PC, instruction memory, decoder,
-register file, ALU, data memory, flags register, I/O bus, and control unit.
-The [CPU integration module](rtl/dsd8_cpu.v) connects them in the pipeline;
-the baseline counterpart is [here](rtl_baseline/dsd8_cpu.v).
 
 ### Baseline: multi-cycle, one instruction at a time
 
@@ -344,14 +364,10 @@ available for implementation details and additional measurements:
 5. DSD8-Debuggers, "DSD-8 Project Work Split," [PROJECT_DIVISION.md](PROJECT_DIVISION.md).
 6. DSD8-Debuggers, "Contribution and Development Workflow," [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### Tools and documentation
+## Project Demonstration Video
 
-7. YosysHQ, "OSS CAD Suite," <https://github.com/YosysHQ/oss-cad-suite-build>.
-8. S. Williams and the Icarus Verilog Development Team, "Icarus Verilog Documentation," <https://steveicarus.github.io/iverilog/>.
-9. YosysHQ, "Yosys Documentation," <https://yosyshq.readthedocs.io/projects/yosys/en/latest/>.
-10. Veripool, "Verilator User Guide," <https://verilator.org/guide/latest/>.
-11. GTKWave Project, "GTKWave," <https://gtkwave.sourceforge.net/>.
-12. YosysHQ, "nextpnr: FPGA Place-and-Route Tool," <https://github.com/YosysHQ/nextpnr>.
-13. Microsoft Corporation, "Visual Studio Code Documentation," <https://code.visualstudio.com/docs>.
-14. EDA Playground, <https://www.edaplayground.com/>.
-15. Siemens EDA, "Questa and ModelSim HDL Simulators," <https://eda.sw.siemens.com/en-US/ic/modelsim/>.
+The following video demonstrates the DSD-8 processor project, including system architecture, baseline and 3-stage pipelined implementation, module integration, simulation results, testbench verification, timing diagrams, and performance comparison.
+
+**Video Duration:** 5–10 Minutes
+
+[Watch Project Demonstration Video](https://drive.google.com/file/d/1RanCVU3bnf4VMgKa3cOX0cszhhqV-ZGZ/view?usp=sharing)
