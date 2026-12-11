@@ -1,5 +1,3 @@
-# DSD-8 Processor
-
 <p align="center">
   <h1 align="center">⚡ DSD-8 PROCESSOR</h1>
   <h3 align="center">Baseline vs 3-Stage Pipelined Architecture</h3>
